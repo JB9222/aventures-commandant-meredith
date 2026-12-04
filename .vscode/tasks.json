@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compiler (MSVC Debug)",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/d", "/c", "${workspaceFolder}\\.vscode\\build.bat"],
+      "problemMatcher": {
+        "base": "$msCompile",
+        "fileLocation": ["autoDetect", "${workspaceFolder}"]
+      },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "clear": true }
+    }
+  ]
+}

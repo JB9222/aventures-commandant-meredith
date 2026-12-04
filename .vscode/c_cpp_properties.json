@@ -1,0 +1,13 @@
+{
+  "configurations": [
+    {
+      "name": "Win32 (MSVC)",
+      "includePath": ["${workspaceFolder}/**"],
+      "defines": ["_DEBUG", "_CONSOLE", "WIN32"],
+      "compilerPath": "cl.exe",
+      "cppStandard": "c++20",
+      "intelliSenseMode": "windows-msvc-x64"
+    }
+  ],
+  "version": 4
+}

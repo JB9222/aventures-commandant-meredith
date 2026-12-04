@@ -68,7 +68,7 @@ int main()
 		std::cout << "- Scénario : Jo\n";
 		std::cout << "- Programmation : Jo\n";
 		std::cout << "- Testeurs : Papa et A.\n";
-		std::cout << "- Logiciel utilisé : Microsoft Visual Studio 2022\n";
+		std::cout << "- Logiciels utilisés : Microsoft Visual Studio 2022 et Visual Studio Code\n";
 		std::cout << "À bientôt pour un nouveau jeu !\n\n";
 		std::cout << "[Appuyez sur n'importe quelle touche du clavier pour quitter le jeu.]\n";
 		std::cin.get();

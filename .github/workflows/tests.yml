@@ -1,0 +1,39 @@
+# À chaque envoi sur GitHub : compile le jeu sous Windows, Linux et Mac,
+# puis rejoue les parties de tests/ et vérifie qu'elles se terminent par la victoire.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler
+        shell: cmd
+        run: .vscode\build.bat
+      - name: Rejouer les solutions
+        shell: pwsh
+        run: tests/tester.ps1
+
+  linux-mac:
+    name: ${{ matrix.nom }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nom: Linux
+            os: ubuntu-latest
+          - nom: Mac
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler
+        run: make
+      - name: Rejouer les solutions
+        shell: pwsh
+        run: tests/tester.ps1

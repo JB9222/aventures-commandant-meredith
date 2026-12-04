@@ -100,6 +100,8 @@ Pour écrire le niveau 3 :
 
 Après avoir compilé, `powershell -File tests\tester.ps1` (ou `pwsh tests/tester.ps1` sous Linux et Mac) rejoue automatiquement les parties de `tests/` et vérifie qu'elles se terminent par la victoire. Pratique pour vérifier qu'une modification n'a pas rendu le jeu impossible à finir.
 
+GitHub fait aussi ces vérifications à chaque envoi, sous Windows, Linux et Mac (voir l'onglet *Actions* du dépôt).
+
 ## Crédits
 
 - Scénario et programmation : Jo

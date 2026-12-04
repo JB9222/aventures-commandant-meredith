@@ -4,6 +4,7 @@
 #include "affichage.h"
 #include "commandes.h"
 #include "global.h"
+#include "saisie.h"
 #include <clocale>
 #include <sstream>
 #include <windows.h>
@@ -13,14 +14,14 @@ bool entrer_commande()
 {
 	std::cout << "\n--> ";
 	std::string ligne;
-	if (!std::getline(std::cin, ligne)) return false; // Plus rien à lire (fenêtre fermée, Ctrl+Z...) : on quitte
+	if (!lire_ligne(ligne)) return false; // Plus rien à lire (fenêtre fermée, Ctrl+Z...) : on quitte
 
 	// La ligne se compose d'une commande, éventuellement suivie d'un nom d'objet
 	std::istringstream mots(ligne);
 	std::string commande, nom;
 	mots >> commande >> nom;
 
-	// La console n'accepte pas les accents : "cle1" devient "clé1"
+	// lire_ligne() enlève les accents, mais les clés s'appellent "clé1", "clé2"... dans l'inventaire
 	if (nom.rfind("cle", 0) == 0) nom.replace(0, 3, "clé");
 
 	if (commande == "quitter") return false;
@@ -45,12 +46,10 @@ int main()
 	std::cout <<
 		"Bienvenue dans le jeu textuel 'Les Aventures du Commandant Meredith et de la Princesse d'Iota Mira'.\n"
 		"Ce jeu a été programmé et scénarisé par Jo.\n"
-		"Message du programmeur :\n'Ceci est le premier jeu que j'ai achevé. N'hésitez pas à me signaler les moindres bugs ou fautes d'orthographe ! Je prévois ensuite un projet beaucoup plus ambitieux...'\n\n"
-		"Attention : la console n'accepte que les commandes en minuscules et sans accents !\n\n";
+		"Message du programmeur :\n'Ceci est le premier jeu que j'ai achevé. N'hésitez pas à me signaler les moindres bugs ou fautes d'orthographe ! Je prévois ensuite un projet beaucoup plus ambitieux...'\n\n";
 
 	std::cout << "Voulez-vous lire l'introduction ? [oui/non]\n";
-	std::string reponse;
-	std::getline(std::cin, reponse);
+	std::string reponse = lire_reponse();
 
 	if (reponse == "oui") afficher_intro();
 	else if (reponse == "non") std::cout << "Vous avez choisi de ne pas lire l'introduction.\n\n";

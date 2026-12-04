@@ -30,7 +30,7 @@ Le jeu ne fonctionne que sous **Windows** (il utilise la console Windows pour af
 
 ## Commandes
 
-La console n'accepte que les commandes **en minuscules et sans accents** (tapez `cle1` pour la clé n°1).
+Majuscules et accents sont acceptés : `Utiliser Clé1` et `utiliser cle1` reviennent au même.
 
 | Commande | Effet |
 |---|---|
@@ -52,11 +52,24 @@ Le jeu est organisé **par salle** : tout ce qui concerne une salle (sa descript
 |---|---|
 | `niveau1.cpp` | Les salles du niveau 1 (le palais) |
 | `niveau2.cpp` | Les salles du niveau 2 (le Spacerunner) |
-| `salle.h` | Ce qu'est une salle : les actions possibles quand le joueur s'y trouve |
+| `salle.h` | Ce qu'est une salle : ses sorties et les actions possibles quand le joueur s'y trouve |
 | `commandes.cpp` | Transmet chaque commande à la salle où se trouve le joueur ; objets utilisables partout |
 | `affichage.cpp` | Textes qui ne dépendent pas de la salle : aide, introductions, inventaire, dossiers médicaux |
+| `saisie.cpp` | Lecture de ce que tape le joueur, mis en minuscules et sans accents |
 | `global.cpp` / `global.h` | État de la partie et fonctions pour manipuler l'inventaire |
 | `main.cpp` | Accueil, boucle de lecture des commandes, écran de fin |
+
+Les sorties d'une salle sont décrites par un tableau : pour chaque direction, le message affiché, la salle d'arrivée et, si la porte est fermée, la variable qui l'ouvre. Par exemple :
+
+```cpp
+static const Sortie sorties_couloir_etage3[] = {
+	{ "sud",   "Vous pénétrez dans l'ascenseur...\n\n", ASCENSEUR },
+	{ "ouest", "Vous prenez la porte ouest...\n", SALLE_DE_VIE_OFFICIERS, &acces_salle_de_vie_officiers },
+	{ "est",   "Vous prenez la porte est...\n", SALLE_DE_VIE_LIEUTENANTS },
+};
+```
+
+Une direction absente du tableau affiche le message `ailleurs` de la salle (« Il n'y a pas de porte dans cette direction. »). Une salle au comportement particulier (un garde qui bloque le passage, l'ascenseur...) ajoute une fonction `aller`, essayée avant le tableau.
 
 Pour écrire le niveau 3 : créer `niveau3.h` et `niveau3.cpp` sur le modèle des deux autres, les brancher dans `salle_actuelle()` (`commandes.cpp`), puis remplacer la fin provisoire du jeu dans `decollage()` (`niveau2.cpp`).
 

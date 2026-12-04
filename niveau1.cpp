@@ -299,7 +299,7 @@ static void fin_du_niveau1()
 		"- Commandant Lance Meredith des Uniformes rouges ! Son Altesse royale a été enlevée !\n"
 		"- Enlevée ? Mais c'est terrible ! Mes pires craintes se confirment ! Mais comment se fait-il ? Je croyais que vous la surveilliez !\n"
 		"- Un homme mystérieux vêtu de noir avec un écusson en forme de dinosaure rouge sur la poitrine s'est présenté devant la porte des\nappartements de son Altesse royale à 21h32. "
-		"Je lui ai demandé ce qu'il faisait ici, mais pour toute réponse, il m'a lancé un\nrayon bleu paralysant, pris mon apparence, ligoté, bâillonné et enfermé dans cette commode. "
+		"Je lui ai demandé ce qu'il faisait ici, mais pour toute réponse, il m'a lancé un\nrayon bleu paralysant, pris mon apparence, ligoté, bâillonné et enfermé dans ce placard. "
 		"J'entendais son Altesse royale crier mais n'ai rien pu faire pour la secourir.\n"
 		"- Le scélérat ! Où sont-ils ?\n"
 		"- Je n'en sais rien. Mais je vous en supplie, sauvez-la !\n"

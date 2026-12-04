@@ -3,6 +3,7 @@
 #include "global.h"
 #include "niveau1.h"
 #include "niveau2.h"
+#include "saisie.h"
 #include "salle.h"
 
 // Chaque commande est transmise à la salle où se trouve le joueur.
@@ -105,9 +106,7 @@ static bool utiliser_partout(const std::string& nom)
 			"4. Lieutenant Brody Detmer\n"
 			"5. Lieutenant Amelia D. Brett\n"
 			"6. Lieutenant Edgar Lawrence\n";
-		std::string dossier;
-		std::getline(std::cin, dossier);
-		afficher_dossier(dossier);
+		afficher_dossier(lire_reponse());
 	}
 	else if (nom == "pistolet")
 	{

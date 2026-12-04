@@ -2,6 +2,7 @@
 #include "commandes.h"
 #include "global.h"
 #include "niveau2.h"
+#include "saisie.h"
 
 // Niveau 2 : le Spacerunner.
 // Chaque salle regroupe sa description, ses sorties, et ce qu'on peut y prendre, y dire et y utiliser.
@@ -221,11 +222,10 @@ static void parler_a_corbin()
 static void passerelle_parler()
 {
 	std::cout << "À qui voulez-vous parler ? [Sugar/Brody/Corbin]\n";
-	std::string personne;
-	std::getline(std::cin, personne);
-	if (personne == "Sugar") parler_a_sugar();
-	else if (personne == "Brody") parler_a_brody();
-	else if (personne == "Corbin") parler_a_corbin();
+	std::string personne = lire_reponse();
+	if (personne == "sugar") parler_a_sugar();
+	else if (personne == "brody") parler_a_brody();
+	else if (personne == "corbin") parler_a_corbin();
 	else std::cout << "Il n'y a pas de '" << personne << "' ici !\n";
 }
 
@@ -284,9 +284,7 @@ static void ascenseur_decrire()
 	std::cout << "Vous êtes dans l'ascenseur.\n";
 	std::cout << "Vous êtes à l'étage " << etage_ascenseur;
 	std::cout << ".\nÀ quel étage voulez-vous vous rendre ? [-1/0/1/2/3/4]\n";
-	std::string etage;
-	std::getline(std::cin, etage);
-	ascenseur(etage);
+	ascenseur(lire_reponse());
 }
 
 static bool ascenseur_aller(const std::string& direction)
@@ -316,8 +314,7 @@ static bool ascenseur_aller(const std::string& direction)
 	else
 	{
 		std::cout << "VEUILLEZ DIRE LE MOT DE PASSE...\n";
-		std::string mdp;
-		std::getline(std::cin, mdp);
+		std::string mdp = lire_reponse();
 		if (mdp == "alphabetatango")
 		{
 			std::cout << "MOT DE PASSE CORRECT. ACCÈS AUTORISÉ.\n\n";
@@ -920,8 +917,7 @@ static void infirmerie_decrire()
 	if (!coffre_ouvert)
 	{
 		std::cout << "Le coffre fort affiche le message suivant : 'Veuillez entrer le mot de passe'.\n";
-		std::string mdp;
-		std::getline(std::cin, mdp);
+		std::string mdp = lire_reponse();
 		if (mdp == "noiamyourfather")
 		{
 			std::cout <<

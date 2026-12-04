@@ -26,5 +26,5 @@ if not exist build mkdir build
 
 cl.exe /nologo /utf-8 /std:c++20 /EHsc /MDd /Zi /Od /W3 /D_DEBUG /D_CONSOLE ^
   /Fo:build\ /Fd:build\ /Fe:build\TextAdventure.exe ^
-  main.cpp affichage.cpp deplacements.cpp global.cpp parler.cpp prendre.cpp utiliser.cpp
+  *.cpp
 exit /b %ERRORLEVEL%

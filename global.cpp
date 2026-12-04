@@ -53,3 +53,9 @@ void ramasser(const std::string& objet)
 	objets_pris.push_back(objet);
 	inventaire.push_back(objet);
 }
+
+void retirer(const std::string& objet)
+{
+	auto position = std::find(inventaire.begin(), inventaire.end(), objet);
+	if (position != inventaire.end()) inventaire.erase(position);
+}

@@ -2,26 +2,11 @@
 // Point d'entrée du jeu : affichage d'accueil, puis boucle de lecture des commandes.
 
 #include "affichage.h"
+#include "commandes.h"
 #include "global.h"
-#include "deplacements.h"
-#include "parler.h"
-#include "prendre.h"
-#include "utiliser.h"
 #include <clocale>
 #include <sstream>
 #include <windows.h>
-
-void commandes(const std::string& commande, const std::string& nom)
-{
-	if (commande == "nord" || commande == "sud" || commande == "est" || commande == "ouest") deplacements(commande);
-	else if (commande == "aide") afficher_aide();
-	else if (commande == "examiner") afficher_examiner(nom);
-	else if (commande == "inventaire") afficher_inventaire();
-	else if (commande == "parler") parler();
-	else if (commande == "prendre") prendre();
-	else if (commande == "regarder") afficher_description_salle();
-	else if (commande == "utiliser") utiliser(nom);
-}
 
 // Lit et exécute une commande. Renvoie false quand le joueur veut quitter.
 bool entrer_commande()

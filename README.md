@@ -46,15 +46,19 @@ La console n'accepte que les commandes **en minuscules et sans accents** (tapez 
 
 ## Organisation du code
 
+Le jeu est organisé **par salle** : tout ce qui concerne une salle (sa description, ses sorties, ce qu'on peut y prendre, y dire et y utiliser) est regroupé au même endroit.
+
 | Fichier | Rôle |
 |---|---|
-| `main.cpp` | Accueil, lecture des commandes, écran de fin |
-| `affichage.cpp` | Descriptions des salles, introductions, inventaire, dossiers médicaux |
-| `deplacements.cpp` | Déplacements d'une salle à l'autre |
-| `parler.cpp` | Dialogues |
-| `prendre.cpp` | Objets à ramasser |
-| `utiliser.cpp` | Utilisation des objets (énigmes) |
+| `niveau1.cpp` | Les salles du niveau 1 (le palais) |
+| `niveau2.cpp` | Les salles du niveau 2 (le Spacerunner) |
+| `salle.h` | Ce qu'est une salle : les actions possibles quand le joueur s'y trouve |
+| `commandes.cpp` | Transmet chaque commande à la salle où se trouve le joueur ; objets utilisables partout |
+| `affichage.cpp` | Textes qui ne dépendent pas de la salle : aide, introductions, inventaire, dossiers médicaux |
 | `global.cpp` / `global.h` | État de la partie et fonctions pour manipuler l'inventaire |
+| `main.cpp` | Accueil, boucle de lecture des commandes, écran de fin |
+
+Pour écrire le niveau 3 : créer `niveau3.h` et `niveau3.cpp` sur le modèle des deux autres, les brancher dans `salle_actuelle()` (`commandes.cpp`), puis remplacer la fin provisoire du jeu dans `decollage()` (`niveau2.cpp`).
 
 ## Tests
 

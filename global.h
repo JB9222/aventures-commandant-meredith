@@ -43,3 +43,4 @@ bool possede(const std::string& objet);       // L'objet est-il dans l'inventair
 bool deja_pris(const std::string& objet);     // L'objet a-t-il déjà été récupéré (qu'il soit encore dans l'inventaire ou non) ?
 bool deja_utilise(const std::string& objet);  // L'objet a-t-il été récupéré puis utilisé (il n'est plus dans l'inventaire) ?
 void ramasser(const std::string& objet);      // Ajoute l'objet à l'inventaire et le marque comme récupéré
+void retirer(const std::string& objet);       // Enlève l'objet de l'inventaire (quand il a été utilisé)

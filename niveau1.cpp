@@ -407,7 +407,7 @@ static void appartements_parler()
 		std::cout << "Elle vous embrasse une dernière fois avant de se rassoir.\n";
 		princesse = true;
 	}
-	else if (!possede("gant")) parler_default();
+	else if (possede("gant")) parler_default(); // Roryn a disparu
 	else
 	{
 		std::cout << "Roryn se lève :\n";

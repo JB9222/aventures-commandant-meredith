@@ -14,8 +14,12 @@ foreach ($partie in Get-ChildItem (Join-Path $PSScriptRoot "solution*.txt")) {
     if (-not $p.WaitForExit(20000)) { $p.Kill(); $resultat = "ÉCHEC (bloqué)" }
     elseif (Select-String -Path $sortie -Pattern "Vous avez gagné" -Encoding UTF8 -Quiet) { $resultat = "OK" }
     else { $resultat = "ÉCHEC (pas de victoire)" }
-    if ($resultat -ne "OK") { $echecs++ }
     Write-Host ("{0,-35} {1}" -f $partie.Name, $resultat)
+    if ($resultat -ne "OK") {
+        $echecs++
+        Write-Host "  Fin de la partie :"
+        Get-Content $sortie -Encoding UTF8 -Tail 15 | ForEach-Object { Write-Host "  | $_" }
+    }
     Remove-Item $sortie
 }
 exit $echecs

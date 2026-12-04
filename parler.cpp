@@ -2,6 +2,8 @@
 #include "global.h"
 #include "parler.h"
 
+// Dialogues avec les personnages présents dans la salle
+
 void moteur()
 {
 	std::cout << "Vous annoncez à votre équipage que vous avez réparé le moteur.\n";
@@ -13,6 +15,131 @@ void moteur()
 	std::cout << "- Je peux aller chercher la carte tout de suite, mais je ne connais pas tous les ingrédients de la potion...\n";
 	std::cout << "Le Professeur Callahan vous fait signe de venir le voir.\n";
 	remonte_passerelle = true;
+}
+
+// Conversation sur la passerelle du Spacerunner (niveau 2, salle 0)
+void parler_passerelle()
+{
+	std::cout << "À qui voulez-vous parler ? [Sugar/Brody/Corbin]\n";
+	std::string personne;
+	std::getline(std::cin, personne);
+	if (personne == "Sugar")
+	{
+		if (decollage_possible) std::cout << "- Vous devriez donner vos ordres au Lieutenant Detmer, Commandant.\n";
+		else if (moteur_repare)
+		{
+			if (remonte_passerelle)
+			{
+				if (deja_utilise("potion")) std::cout << "- J'ai ma potion, Commandant, mais je sens qu'il nous manque encore des choses...\n";
+				else std::cout << "- Commandant, je ne peux pas partir sans ma potion...\n";
+			}
+			else moteur();
+		}
+		else
+		{
+			if (salle_d_eau)
+			{
+				if (deja_pris("clé4"))
+				{
+					std::cout << "- Je vous ai déjà donné la clé, Commandant ! dit votre Numéro Deux avec un regard perplexe\n";
+					std::cout << "- Je sais. Je voulais juste que vous me fassiez un rapport de la situation.\n";
+					std::cout << "- L'état du moteur supralumique n'a pas changé, Commandant.\n";
+				}
+				else
+				{
+					std::cout << "- Lieutenant Commandeur, j'aimerais que vous me donniez la clé des douches des femmes.\n";
+					std::cout << "- Puis-je savoir pourquoi, Commandant ? répond Sugar avec un regard soupçonneux\n";
+					std::cout << "- Je cherche quelque chose et quand je ne sais pas où c'est, je commence toujours par les endroits les plus incongrus.\n";
+					std::cout << "- Très bien, voici la clé. Mais rendez-la moi dès que vous en aurez plus besoin.\n";
+					std::cout << "Vous recevez la clé '4' !\n";
+					objets_pris.push_back("clé4");
+					inventaire.push_back("clé4");
+				}
+			}
+			else
+			{
+				std::cout << "- Van Houten, quelle est la situation ?\n";
+				std::cout << "- Il y a une avarie dans le moteur supralumique, Commandant.\n";
+				std::cout << "- C'est très embêtant. L'Ingénieur Wong est en permission à Vénusia, je vais donc devoir réparer le moteur moi-même. Contactez-moi si la situation évolue.\n";
+				std::cout << "- À vos ordres, Commandant. Je reste à mon poste.\n";
+			}
+		}
+	}
+	else if (personne == "Brody")
+	{
+		if (decollage_possible)
+		{
+			std::cout << "Vous prenez place sur votre siège au centre de la passerelle. Vous attachez votre ceinture de sécurité et un tableau de bord s'allume et se positionne en face de vous.\n";
+			std::cout << "- Tout le monde, attachez vos ceintures. Lieutenant Detmer, enclenchez la phase de décollage.\n";
+			std::cout << "- Bien reçu, Commandant.\n";
+			std::cout << "Vous entendez le moteur classique se mettre en marche. Vous ouvrez une communication radio avec le spatioport.\n";
+			std::cout << "- Spacerunner à Tour de contrôle Alpha. Nous demandons l'autorisation de décoller.\n";
+			std::cout << "- Ici Tour de contrôle Alpha. Qui est à l'appareil ?\n";
+			std::cout << "- Ici le Commandant Lance Meredith du Spacerunner. Numéro d'immatriculation : OPU-TNG-2187.\n";
+			std::cout << "- Laissez-moi vérifier... Le numéro est valide, Commandant Meredith. Vous pouvez décollez. Mais pour des raisons de sécurité, vous devez fournir un motif de départ.\n";
+			std::cout << "- La Princesse a été enlevée ! Mais je vous en supplie, n'en parlez à personne ! Il ne faut surtout pas que les convives paniquent !\n";
+			std::cout << "- Oh Ciel ! Comment est-ce possible ?\n";
+			std::cout << "- Quelqu'un s'est introduit dans le palais et a neutralisé son garde du corps.\n";
+			std::cout << "- Très bien, Commandant Meredith. Votre histoire est crédible. Votre départ a été enregistré comme étant un 'imprévu urgent'. Mais soyez de retour avant minuit, sinon je serai obligé de le signaler aux autorités.\n";
+			std::cout << "- Merci, Monsieur.\n";
+			std::cout << "La communication cesse. Sur votre tableau de bord s'affiche le message 'DÉPART AUTORISÉ'.\n";
+			std::cout << "- Detmer, mettez le vaisseau en orbite autour de la planète.\n";
+			std::cout << "Le Spacerunner décolle et votre pilote expérimenté suit vos ordres.\n";
+			std::cout << "- Van Houten, désactivez le moteur classique et démarrez le moteur supralumique à la puissance maximale.\n";
+			std::cout << "- C'est fait, Commandant.\n";
+			std::cout << "- Detmer, dirigez le vaisseau vers les coordonnées du système stellaire Scaroid. Van Houten, à mon signal, enclenchez un saut supralumique.\n";
+			std::cout << "Dès que le vaisseau est en position, vous prenez une grande inspiration, pensez à Roryn et dites fermement :\n";
+			std::cout << "- Maintenant.\n";
+			std::cout << "En un éclair, vous êtes projeté contre le dos de votre siège et le Spacerunner quitte le système Iota Mira à toute allure.\n";
+
+			niveau = 3;
+			num_salle = 0;
+			afficher_intro_niveau3();
+			// Le niveau 3 n'est pas encore écrit : le jeu se termine ici pour l'instant.
+			// Quand il le sera, remplacer la ligne suivante par afficher_description_salle();
+			jeu_fini = true;
+		}
+		else if (moteur_repare)
+		{
+			if (remonte_passerelle)
+			{
+				if (deja_utilise("carte")) std::cout << "- Merci pour la carte, Commandant !\n";
+				else std::cout << "- Commandant, il faut absolument que vous m'ameniez la carte !\n";
+			}
+			else moteur();
+		}
+		else std::cout << "- Commandant, si nous nous dirigeons vers le système Scaroid en vitesse classique, nous mettrons plus de 70 ans pour y arriver...\n";
+	}
+	else if (personne == "Corbin")
+	{
+		if (decollage_possible) std::cout << "- Je ne suis pas un pilote, Commandant.\n";
+		else if (moteur_repare)
+		{
+			if (remonte_passerelle)
+			{
+				if (possede("liste"))
+				{
+					std::cout << "- Je vous ai déjà donné la liste des ingrédients, Commandant.\n";
+					std::cout << "- Oui, Professeur. Mais je ne me souviens plus ce que je dois faire une fois que je les aurais trouvés.\n";
+					std::cout << "- Réchauffez-les dans un récipient.\n";
+					std::cout << "- Merci, Professeur.\n";
+				}
+				else
+				{
+					std::cout << "Callahan vous passe une note et un récipient.\n";
+					std::cout << "- Voici la liste des ingrédients de la potion de Mère-Nature. Réchauffez le tout dans ce bol.\n";
+					std::cout << "- Merci Professeur. Mais ceci n'est pas une liste ! On dirait un conte pour enfants !\n";
+					std::cout << "- C'est parce que la potion est mortelle à forte dose, y compris pour les Bételgeusiens, et la recette ne doit pas tomber dans les mains de personnes mal intentionnées.\n";
+					std::cout << "- Très bien Professeur.\n";
+					inventaire.push_back("liste");
+					ramasser("bol");
+				}
+			}
+			else moteur();
+		}
+		else std::cout << "- Je crains que je ne puisse pas vous aider, Commandant. L'ingénieurie n'est pas mon domaine de compétence.\n";
+	}
+	else std::cout << "Il n'y a pas de '" << personne << "' ici !\n";
 }
 
 void parler_default()
@@ -74,7 +201,7 @@ void parler()
 				}
 				else
 				{
-					if (std::find(inventaire.begin(), inventaire.end(), "gant") == inventaire.end()) parler_default();
+					if (!possede("gant")) parler_default();
 					else
 					{
 						std::cout << "Roryn se lève :\n";
@@ -100,130 +227,7 @@ void parler()
 		switch (num_salle)
 		{
 			case 0:
-				std::cout << "À qui voulez-vous parler ? [Sugar/Brody/Corbin]\n";
-				std::getline(std::cin, mdp);
-				if (mdp == "Sugar")
-				{
-					if (decollage_possible) std::cout << "- Vous devriez donner vos ordres au Lieutenant Detmer, Commandant.\n";
-					else if (moteur_repare)
-					{
-						if (remonte_passerelle)
-						{
-							if (std::find(objets_pris.begin(), objets_pris.end(), "potion") != objets_pris.end() && std::find(inventaire.begin(), inventaire.end(), "potion") == inventaire.end()) std::cout << "- J'ai ma potion, Commandant, mais je sens qu'il nous manque encore des choses...\n";
-							else std::cout << "- Commandant, je ne peux pas partir sans ma potion...\n";
-						}
-						else moteur();
-					}
-					else
-					{
-						if (salle_d_eau)
-						{
-							if (std::find(objets_pris.begin(), objets_pris.end(), "clé4") != objets_pris.end())
-							{
-								std::cout << "- Je vous ai déjà donné la clé, Commandant ! dit votre Numéro Deux avec un regard perplexe\n";
-								std::cout << "- Je sais. Je voulais juste que vous me fassiez un rapport de la situation.\n";
-								std::cout << "- L'état du moteur supralumique n'a pas changé, Commandant.\n";
-							}
-							else
-							{
-								std::cout << "- Lieutenant Commandeur, j'aimerais que vous me donniez la clé des douches des femmes.\n";
-								std::cout << "- Puis-je savoir pourquoi, Commandant ? répond Sugar avec un regard soupçonneux\n";
-								std::cout << "- Je cherche quelque chose et quand je ne sais pas où c'est, je commence toujours par les endroits les plus incongrus.\n";
-								std::cout << "- Très bien, voici la clé. Mais rendez-la moi dès que vous en aurez plus besoin.\n";
-								std::cout << "Vous recevez la clé '4' !\n";
-								objets_pris.push_back("clé4");
-								inventaire.push_back("clé4");
-							}
-						}
-						else
-						{
-							std::cout << "- Van Houten, quelle est la situation ?\n";
-							std::cout << "- Il y a une avarie dans le moteur supralumique, Commandant.\n";
-							std::cout << "- C'est très embêtant. L'Ingénieur Wong est en permission à Vénusia, je vais donc devoir réparer le moteur moi-même. Contactez-moi si la situation évolue.\n";
-							std::cout << "- À vos ordres, Commandant. Je reste à mon poste.\n";
-						}
-					}
-				}
-				else if (mdp == "Brody")
-				{
-					if (decollage_possible)
-					{
-						std::cout << "Vous prenez place sur votre siège au centre de la passerelle. Vous attachez votre ceinture de sécurité et un tableau de bord s'allume et se positionne en face de vous.\n";
-						std::cout << "- Tout le monde, attachez vos ceintures. Lieutenant Detmer, enclenchez la phase de décollage.\n";
-						std::cout << "- Bien reçu, Commandant.\n";
-						std::cout << "Vous entendez le moteur classique se mettre en marche. Vous ouvrez une communication radio avec le spatioport.\n";
-						std::cout << "- Spacerunner à Tour de contrôle Alpha. Nous demandons l'autorisation de décoller.\n";
-						std::cout << "- Ici Tour de contrôle Alpha. Qui est à l'appareil ?\n";
-						std::cout << "- Ici le Commandant Lance Meredith du Spacerunner. Numéro d'immatriculation : OPU-TNG-2187.\n";
-						std::cout << "- Laissez-moi vérifier... Le numéro est valide, Commandant Meredith. Vous pouvez décollez. Mais pour des raisons de sécurité, vous devez fournir un motif de départ.\n";
-						std::cout << "- La Princesse a été enlevée ! Mais je vous en supplie, n'en parlez à personne ! Il ne faut surtout pas que les convives paniquent !\n";
-						std::cout << "- Oh Ciel ! Comment est-ce possible ?\n";
-						std::cout << "- Quelqu'un s'est introduit dans le palais et a neutralisé son garde du corps.\n";
-						std::cout << "- Très bien, Commandant Meredith. Votre histoire est crédible. Votre départ a été enregistré comme étant un 'imprévu urgent'. Mais soyez de retour avant minuit, sinon je serai obligé de le signaler aux autorités.\n";
-						std::cout << "- Merci, Monsieur.\n";
-						std::cout << "La communication cesse. Sur votre tableau de bord s'affiche le message 'DÉPART AUTORISÉ'.\n";
-						std::cout << "- Detmer, mettez le vaisseau en orbite autour de la planète.\n";
-						std::cout << "Le Spacerunner décolle et votre pilote expérimenté suit vos ordres.\n";
-						std::cout << "- Van Houten, désactivez le moteur classique et démarrez le moteur supralumique à la puissance maximale.\n";
-						std::cout << "- C'est fait, Commandant.\n";
-						std::cout << "- Detmer, dirigez le vaisseau vers les coordonnées du système stellaire Scaroid. Van Houten, à mon signal, enclenchez un saut supralumique.\n";
-						std::cout << "Dès que le vaisseau est en position, vous prenez une grande inspiration, pensez à Roryn et dites fermement :\n";
-						std::cout << "- Maintenant.\n";
-						std::cout << "En un éclair, vous êtes projeté contre le dos de votre siège et le Spacerunner quitte le système Iota Mira à toute allure.\n";
-
-						niveau = 3;
-						num_salle = 0;
-						afficher_intro_niveau3();
-						// Le niveau 3 n'est pas encore écrit : le jeu se termine ici pour l'instant.
-						// Quand il le sera, remplacer la ligne suivante par afficher_description_salle();
-						jeu_fini = true;
-					}
-					else if (moteur_repare)
-					{
-						if (remonte_passerelle)
-						{
-							if (std::find(objets_pris.begin(), objets_pris.end(), "carte") != objets_pris.end() && std::find(inventaire.begin(), inventaire.end(), "carte") == inventaire.end()) std::cout << "- Merci pour la carte, Commandant !\n";
-							else std::cout << "- Commandant, il faut absolument que vous m'ameniez la carte !\n";
-						}
-						else moteur();
-					}
-					else std::cout << "- Commandant, si nous nous dirigeons vers le système Scaroid en vitesse classique, nous mettrons plus de 70 ans pour y arriver...\n";
-				}
-				else if (mdp == "Corbin")
-				{
-					if (decollage_possible) std::cout << "- Je ne suis pas un pilote, Commandant.\n";
-					else if (moteur_repare)
-					{
-						if (remonte_passerelle)
-						{
-							if (std::find(inventaire.begin(), inventaire.end(), "liste") != inventaire.end())
-							{
-								std::cout << "- Je vous ai déjà donné la liste des ingrédients, Commandant.\n";
-								std::cout << "- Oui, Professeur. Mais je ne me souviens plus ce que je dois faire une fois que je les aurais trouvés.\n";
-								std::cout << "- Réchauffez-les dans un récipient.\n";
-								std::cout << "- Merci, Professeur.\n";
-							}
-							else
-							{
-								std::cout << "Callahan vous passe une note et un récipient.\n";
-								std::cout << "- Voici la liste des ingrédients de la potion de Mère-Nature. Réchauffez le tout dans ce bol.\n";
-								std::cout << "- Merci Professeur. Mais ceci n'est pas une liste ! On dirait un conte pour enfants !\n";
-								std::cout << "- C'est parce que la potion est mortelle à forte dose, y compris pour les Bételgeusiens, et la recette ne doit pas tomber dans les mains de personnes mal intentionnées.\n";
-								std::cout << "- Très bien Professeur.\n";
-								inventaire.push_back("liste");
-								objets_pris.push_back("bol");
-								inventaire.push_back("bol");
-							}
-						}
-						else moteur();
-					}
-					else std::cout << "- Je crains que je ne puisse pas vous aider, Commandant. L'ingénieurie n'est pas mon domaine de compétence.\n";
-				}
-				else
-				{
-					std::cout << "Il n'y a pas de '" << mdp << "' ici !\n";
-					valeur_entree = true;
-				}
+				parler_passerelle();
 				break;
 
 			case 1:
@@ -242,10 +246,7 @@ void parler()
 
 	else if (niveau == 3)
 	{
-		/*switch (num_salle)
-		{
-
-		}*/
+		// Le niveau 3 reste à écrire
 		std::cout << "To do.\n";
 	}
 }

@@ -44,7 +44,7 @@ void afficher_description_salle()
 				std::cout << "À l'ouest se trouve une porte et un escalier menant aux étages supérieurs.\n";
 				std::cout << "Vous savez qu'il est inutile d'emprunter les escaliers car les appartements de votre fiancée se trouvent au rez-de-chaussée.\n";
 				std::cout << "Au nord se trouve une grande porte richement décorée, ";
-				if (std::find(inventaire.begin(), inventaire.end(), "gant") == inventaire.end()) std::cout << "devant laquelle se tient un garde physiquement semblable à celui qui se trouve dans la salle de bal.\n";
+				if (!possede("gant")) std::cout << "devant laquelle se tient un garde physiquement semblable à celui qui se trouve dans la salle de bal.\n";
 				else std::cout << "mais le garde du corps de Roryn est absent.\n";
 				break;
 
@@ -53,7 +53,7 @@ void afficher_description_salle()
 				std::cout << "La pièce est petite et sans fenêtres, mais très confortable. Elle est éclairée par une jolie lampe suspendue.\n";
 				std::cout << "Des canapés moelleux sont disposés autour d'un téléviseur qui diffuse en continu les actualités de la Voie Lactée.\n";
 				std::cout << "Un homme est endormi sur un des canapés. En regardant ses vêtements, vous déterminez qu'il s'agit d'un jeune commis de cuisine.\n";
-				if (std::find(objets_pris.begin(), objets_pris.end(), "clé") == objets_pris.end()) std::cout << "Vous croyez voir une étrange lueur sous le canapé où dors le commis...\n";
+				if (!deja_pris("clé")) std::cout << "Vous croyez voir une étrange lueur sous le canapé où dors le commis...\n";
 				std::cout << "La seule sortie est une porte à l'est qui mène vers la galerie des irisations.\n";
 				break;
 
@@ -72,7 +72,7 @@ void afficher_description_salle()
 				std::cout << "Vous reconnaissez immédiatement son petit salon personnel où elle accueille ses proches et ses invités.\n";
 				std::cout << "Une table basse ronde est entourée de sièges à accoudoirs très confortables. Il y a également un placard où elle range son service à thé.\n";
 				std::cout << "À l'ouest se trouve la porte de sa salle de bain. À l'est se trouve la porte de sa chambre.\n";
-				if (std::find(inventaire.begin(), inventaire.end(), "gant") == inventaire.end())
+				if (!possede("gant"))
 				{
 					std::cout << "Roryn est assise à côté de sa table basse. Elle est vêtue d'une robe de bal bouffante bleue nuit certie de lapis-lazulis,\nd'aigue-marines et améthyses et porte un collier ras-du-cou de diamants blancs.\nUn long gant de la même couleur que la robe recouvre son avant-bras gauche.\n";
 					std::cout << "Elle sourit en vous voyant.\n";
@@ -94,7 +94,7 @@ void afficher_description_salle()
 				std::cout << "Le trône du Roi Tresin surplombe cette immense salle. Des serviteurs s'affairent autour d'une immense table de banquet où tout le\nmonde ira dîner après le traditionnel feu d'artifice.\n";
 				std::cout << "Vous repérez la place destinée au Roi, ainsi que celle destinée à la Princesse. Vous constatez avec bonheur que la place que l'on\nvous a assignée est en face de la sienne.\n";
 				std::cout << "De délicieuses odeurs provenant des différents plats déposés sur la table vous titillent les narines.\n";
-				if (std::find(objets_pris.begin(), objets_pris.end(), "gant") == objets_pris.end()) std::cout << "Un gant se trouve par terre, près du trône.\n";
+				if (!deja_pris("gant")) std::cout << "Un gant se trouve par terre, près du trône.\n";
 				std::cout << "Une porte au sud mène vers les cuisines. Une autre porte à l'est mène vers la salle de bal.\n";
 				break;
 		}
@@ -113,19 +113,21 @@ void afficher_description_salle()
 				break;
 
 			case 1:
+			{
 				std::cout << "Vous êtes dans l'ascenseur.\n";
 				std::cout << "Vous êtes à l'étage " << num_etage_spacerunner;
 				std::cout << ".\nÀ quel étage voulez-vous vous rendre ? [-1/0/1/2/3/4]\n";
-				std::getline(std::cin, mdp);
-				ascenseur(mdp);
-				valeur_entree = true;
+				std::string etage;
+				std::getline(std::cin, etage);
+				ascenseur(etage);
 				break;
+			}
 
 			case 2:
 				std::cout << "Vous êtes dans le couloir de l'étage 3.\n";
 				std::cout << "Une plaque en métal sur le mur au nord indique : 'QUARTIER DES OFFICIERS'.\n";
 				std::cout << "Il y a deux portes à l'ouest et à l'est.\n";
-				if (std::find(objets_pris.begin(), objets_pris.end(), "clé1") == objets_pris.end()) std::cout << "Vous distinguez un carré de métal sur le sol.\n";
+				if (!deja_pris("clé1")) std::cout << "Vous distinguez un carré de métal sur le sol.\n";
 				break;
 
 			case 3:
@@ -137,7 +139,7 @@ void afficher_description_salle()
 			case 4:
 				std::cout << "Vous êtes dans la chambre du Lieutenant Benjamin Wong.\n";
 				std::cout << "La pièce est dans un grand désordre...\n";
-				if (std::find(objets_pris.begin(), objets_pris.end(), "tube") == objets_pris.end())
+				if (!deja_pris("tube"))
 				{
 					std::cout << "Vous repérez près de sa couchette un tube d'antimatière en verre transparent.\n";
 					std::cout << "Vous prenez note de le sanctionner pour non-respect des consignes de sécurité dès son retour de permission, mais vous vous dites\naussi que ce tube de rechange peut servir.\n";
@@ -147,7 +149,7 @@ void afficher_description_salle()
 			case 5:
 				std::cout << "Vous êtes dans la chambre du Lieutenant Commandeur Sugar van Houten. C'est très bien rangé, comme d'habitude.\n";
 				std::cout << "La pièce est remplie d'effets personnels caractéristiques des habitants la planète Bételgeuse-1.\n";
-				if (std::find(objets_pris.begin(), objets_pris.end(), "poudre") == objets_pris.end() && std::find(objets_pris.begin(), objets_pris.end(), "feuilles") == objets_pris.end()) std::cout << "Sur une étagère se trouvent les ingrédients nécessaires à la concoction d'une substance que les Bételgeusiens consomment souvent : la\npotion de Mère-Nature.\n";
+				if (!deja_pris("poudre") && !deja_pris("feuilles")) std::cout << "Sur une étagère se trouvent les ingrédients nécessaires à la concoction d'une substance que les Bételgeusiens consomment souvent : la\npotion de Mère-Nature.\n";
 				break;
 
 			case 6:
@@ -176,7 +178,7 @@ void afficher_description_salle()
 			case 10:
 				std::cout << "Vous êtes dans le bureau du Lieutenant Amelia D. Brett.\n";
 				std::cout << "Son bureau est impeccable. Un grand atlas de la Terre est posé sur la table.\n";
-				if (std::find(objets_pris.begin(), objets_pris.end(), "carte") == objets_pris.end()) std::cout << "Une carte holographique de l'espace illumine la pièce.\n";
+				if (!deja_pris("carte")) std::cout << "Une carte holographique de l'espace illumine la pièce.\n";
 				break;
 
 			case 11:
@@ -234,6 +236,7 @@ void afficher_description_salle()
 				if (!coffre_ouvert)
 				{
 					std::cout << "Le coffre fort affiche le message suivant : 'Veuillez entrer le mot de passe'.\n";
+					std::string mdp;
 					std::getline(std::cin, mdp);
 					if (mdp == "noiamyourfather")
 					{
@@ -242,7 +245,6 @@ void afficher_description_salle()
 						coffre_ouvert = true;
 					}
 					else std::cout << "'Le mot de passe est incorrect'.\n";
-					valeur_entree = true;
 				}
 				break;
 
@@ -262,7 +264,7 @@ void afficher_description_salle()
 				std::cout << "Vous êtes dans la salle d'armement des missiles.\n";
 				std::cout << "Les missiles atomiques du Spacerunner sont préparés dans cette salle et les obus sont directement expédiés aux canons du vaisseau\ngrêce à des tuyaux sous pression.\n";
 				std::cout << "La mise à feu est quant à elle ordonnée par les officiers depuis la passerelle.\n";
-				if (std::find(objets_pris.begin(), objets_pris.end(), "pied-de-biche") == objets_pris.end())
+				if (!deja_pris("pied-de-biche"))
 				{
 					std::cout << "Vous entendez un feulement. Vous vous retournez brusquement et découvrez Félicie, le chat du Lieutenant Detmer.\n";
 					std::cout << "Vous détestez Félicie. Elle passe ses journées à manger, à se cacher dans des conduits ou à griffer vos Soldats.\n";
@@ -281,36 +283,33 @@ void afficher_description_salle()
 				std::cout << "Il sert à voyager entre deux distances très éloignées.\n";
 				std::cout << "Le Lieutenant Wong vous a déjà montré au cours d'une inspection mensuelle les emplacements de ces deux moteurs.\n";
 				std::cout << "Vous vous dirigez vers le moteur supralumique. Il est tout noir et très imposant. Des cuves de refroidissement se trouvent à côté du moteur pour éviter toute surchauffe.\n";
-				if (std::find(objets_pris.begin(), objets_pris.end(), "couvercle") == objets_pris.end()) std::cout << "La première étape consiste à enlever le couvercle du compartiment où est stockée l'antimatière.\n";
+				if (!deja_pris("couvercle")) std::cout << "La première étape consiste à enlever le couvercle du compartiment où est stockée l'antimatière.\n";
 				break;
 		}
 	}
 
 	else if (niveau == 3)
 	{
-		/*switch (num_salle)
-		{
-
-		}*/
+		// Le niveau 3 reste à écrire
 		std::cout << "To do.";
 	}
 }
 
-void ascenseur(std::string etage)
+// Déplace l'ascenseur du Spacerunner à l'étage demandé (de -1 à 4)
+void ascenseur(const std::string& etage)
 {
 	int etage_temp;
 	try
 	{
-		etage_temp = stoi(etage);
+		etage_temp = std::stoi(etage);
 	}
 	catch (const std::exception&) // stoi échoue si on tape autre chose qu'un nombre
 	{
-		etage_temp = -2;
+		etage_temp = -2; // étage invalide
 	}
 
 	if (niveau == 2)
 	{
-		// A vérifier
 		if (etage_temp > -2 && etage_temp < 5)
 		{
 			if (etage_temp == num_etage_spacerunner) std::cout << "Vous êtes à cet étage ! (Entrer la commande 'regarder' pour recommencer)\n";
@@ -324,12 +323,12 @@ void ascenseur(std::string etage)
 	}
 }
 
-void afficher_examiner(std::string nom)
+void afficher_examiner(const std::string& nom)
 {
 	if (nom.empty()) { std::cout << "Je ne sais pas quel objet je dois examiner...\n"; }
 	else
 	{
-		if (std::find(inventaire.begin(), inventaire.end(), nom) != inventaire.end())
+		if (possede(nom))
 		{
 			if (nom == "chocolat") { std::cout << "C'est un chocolat de la marque 'Cocoa Delight' emballé dans du papier doré.\n"; }
 			else if (nom == "clé") { std::cout << "C'est une petite clé en bronze oxydée.\n"; }
@@ -362,34 +361,6 @@ void afficher_examiner(std::string nom)
 			std::cout << "Il n'y a pas de '" << nom << "' dans l'inventaire.\n";
 		}
 	}
-
-
-	/*else if (nom == "chocolat" && chocolat) { std::cout << "C'est un chocolat de la marque 'Cocoa Delight' emballé dans du papier doré.\n"; }
-	else if (nom == "cle" && cle) { std::cout << "C'est une petite clé en bronze oxydée.\n"; }
-	else if (nom == "journal" && journal) { std::cout << "C'est un exemplaire du journal quotidien d'Iota Mira datant du mois dernier. La Une est : 'La Princesse héritière Roryn et le\nCommandant Lance Meredith des Uniformes rouges se sont fiancés !'\n"; }
-	else if (nom == "gant" && gant) { std::cout << "C'est un gant de bal en velours bleu nuit assorti à la robe que porte Roryn.\n"; }
-	else if (nom == "cle1" && cle1) { std::cout << "C'est une clé magnétique, avec un '1' inscrit dessus, mais vous ne vous souvenez plus quelle porte elle est censée ouvrir.\n"; }
-	else if (nom == "cle2" && cle2) { std::cout << "C'est une clé magnétique, avec un '2' inscrit dessus. C'est celle d'une salle de vie du quartier des officiers.\n"; }
-	else if (nom == "cle3" && cle3) { std::cout << "C'est une clé magnétique, avec un '3' inscrit dessus. C'est celle du bureau de l'Ingénieur Benjamin Wong.\n"; }
-	else if (nom == "cle4" && cle4) { std::cout << "C'est une clé magnétique, avec un '4' inscrit dessus. C'est celle de la salle d'eau des femmes.\n"; }
-	else if (nom == "tube" && tube) { std::cout << "C'est un tube d'antimatière.\n"; }
-	else if (nom == "bol" && bol) { std::cout << "C'est un bol en céramique blanc.\n"; }
-	else if (nom == "poudre" && poudre) { std::cout << "C'est une poudre blanche un peu suspecte. Un ingrédient de la potion de Mère-Nature.\n"; }
-	else if (nom == "feuilles" && feuilles) { std::cout << "Ce sont des feuilles noires séchées. Un ingrédient de la potion de Mère-Nature.\n"; }
-	else if (nom == "eau" && eau) { std::cout << "C'est une bouteille d'eau.\n"; }
-	else if (nom == "note1" && note1) { std::cout << "C'est une note manuscrite. Vous reconnaissez votre écriture, mais vous ne vous souvenez pas quand vous l'avez rédigée. (Taper la commande 'utiliser' pour lire)\n"; }
-	else if (nom == "note2" && note2) { std::cout << "C'est une note manuscrite. Vous reconnaissez l'écriture du Professeur Callahan. (Taper la commande 'utiliser' pour lire)\n"; }
-	else if (nom == "carte" && carte) { std::cout << "C'est une carte holographique en temps réel de la galaxie. Indispensable si l'on voyage en vitesse supralumique.\n"; }
-	else if (nom == "serviette" && serviette) { std::cout << "C'est une serviette de bain.\n"; }
-	else if (nom == "liste" && liste) { std::cout << "C'est une liste d'ingrédients. (Taper la commande 'utiliser' pour lire)\n"; }
-	else if (nom == "pied-de-biche" && pied_de_biche) { std::cout << "C'est un pied-de-biche.\n"; }
-	else if (nom == "pain" && pain) { std::cout << "C'est du pain un peu rassis.\n"; }
-	else if (nom == "poulpe" && poulpe) { std::cout << "C'est un tentacule de poulpe.\n"; }
-	else if (nom == "dossiers" && dossiers) { std::cout << "Ce sont les dossiers médicaux des six officiers du Spacerunner, rédigés par Corbin Callahan Jr. (Taper la commande 'utiliser' pour lire)\n"; }
-	else if (nom == "potion" && potion) { std::cout << "C'est de la potion de Mère-Nature contenue dans un bol.\n"; }
-	else if (nom == "pistolet" && pistolet) { std::cout << "C'est un pistolet laser. Très léger et très pratique.\n"; }
-	else if (nom == "couvercle" && couvercle) { std::cout << "C'est le couvercle du compartiment des tubes d'antimatière du moteur supralumique.\n"; }
-	else { std::cout << "Il n'y a pas de '" << nom << "' dans l'inventaire.\n"; }*/
 }
 
 void afficher_intro()
@@ -450,53 +421,23 @@ void afficher_intro_niveau3()
 	// todo
 }
 
-void afficher_inventaire(std::string nom)
+void afficher_inventaire()
 {
 	if (inventaire.empty())
 	{
 		std::cout << "L'inventaire est vide.\n";
 	}
-	/*if (!bol && !carte && !chocolat && !cle && !cle1 && !cle2 && !cle3 && !cle4 && !couvercle && !dossiers && !eau && !feuilles && !gant && !journal && !liste && !note1 && !note2 && !pain && !pied_de_biche && !pistolet && !potion && !poudre && !poulpe && !serviette && !tube)
-	{
-		std::cout << "L'inventaire est vide.\n";
-	}*/
 	else
 	{
 		std::cout << "Inventaire :\n";
-		for (std::string objet : inventaire)
+		for (const std::string& objet : inventaire)
 		{
 			std::cout << "- " << objet << "\n";
 		}
-		/*std::cout << "Inventaire :\n";
-		if (bol) { std::cout << "- bol\n"; }
-		if (carte) { std::cout << "- carte\n"; }
-		if (chocolat) { std::cout << "- chocolat\n"; }
-		if (cle) { std::cout << "- clé\n"; }
-		if (cle1) { std::cout << "- clé1\n"; }
-		if (cle2) { std::cout << "- clé2\n"; }
-		if (cle3) { std::cout << "- clé3\n"; }
-		if (cle4) { std::cout << "- clé4\n"; }
-		if (couvercle) { std::cout << "- couvercle\n"; }
-		if (dossiers) { std::cout << "- dossiers\n"; }
-		if (eau) { std::cout << "- eau\n"; }
-		if (feuilles) { std::cout << "- feuilles\n"; }
-		if (gant) { std::cout << "- gant\n"; }
-		if (journal) { std::cout << "- journal\n"; }
-		if (liste) { std::cout << "- liste\n"; }
-		if (note1) { std::cout << "- note1\n"; }
-		if (note2) { std::cout << "- note2\n"; }
-		if (pain) { std::cout << "- pain\n"; }
-		if (pied_de_biche) { std::cout << "- pied-de-biche\n"; }
-		if (pistolet) { std::cout << "- pistolet\n"; }
-		if (potion) { std::cout << "- potion\n"; }
-		if (poudre) { std::cout << "- poudre\n"; }
-		if (poulpe) { std::cout << "- poulpe\n"; }
-		if (serviette) { std::cout << "- serviette\n"; }
-		if (tube) { std::cout << "- tube\n"; }*/
 	}
 }
 
-void afficher_dossier(std::string dossier)
+void afficher_dossier(const std::string& dossier)
 {
 	// Les options possibles quand le joueur utilise l'objet 'dossiers'
 	if (dossier == "1")

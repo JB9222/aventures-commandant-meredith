@@ -8,8 +8,8 @@ void changer_salle(int num)
 	afficher_description_salle();
 }
 
-//Coder les déplacements
-void deplacements(std::string commande)
+// Déplacements du joueur selon le niveau et la salle où il se trouve
+void deplacements(const std::string& commande)
 {
 	if (niveau == 1)
 	{
@@ -71,7 +71,7 @@ void deplacements(std::string commande)
 			case 2:
 				if (commande == "nord")
 				{
-					if (std::find(inventaire.begin(), inventaire.end(), "gant") == inventaire.end())
+					if (!possede("gant"))
 					{
 						std::cout << "Le garde androïde vous dit :\n";
 						std::cout << "- Mon disque dur cérébral vous identifie comme étant le Commandant Lance Meredith des Uniformes rouges et le fiancé de son Altesse\nroyale. Vous pouvez circuler.\n";
@@ -114,7 +114,7 @@ void deplacements(std::string commande)
 				if (commande == "nord") std::cout << "Il n'y a pas de porte dans cette direction, mais des fenêtres qui donnent sur les jardins. La vue est imprenable...\n";
 				else if (commande == "sud")
 				{
-					if (std::find(inventaire.begin(), inventaire.end(), "gant") != inventaire.end() && porte1_ouverte && porte2_ouverte)
+					if (possede("gant") && porte1_ouverte && porte2_ouverte)
 					{
 						std::cout << "Vous retournez vers la galerie des irisations quand soudain, vous entendez des coups réguliers provenant de l'intérieur du placard.\n";
 						std::cout << "Vous vous empressez de l'ouvrir et vous découvrez le garde du corps de Roryn au milieu de tasses de thé brisées. Vous vous empressez de le libérer de la corde et du baillon dont il est prisonnier.\n";
@@ -139,8 +139,6 @@ void deplacements(std::string commande)
 						num_salle = 0;
 						afficher_intro_niveau2();
 						afficher_description_salle();
-						changement_niveau = true;
-						niveau1_fini = true;
 					}
 					else
 					{
@@ -150,7 +148,7 @@ void deplacements(std::string commande)
 				}
 				else if (commande == "est")
 				{
-					if (std::find(inventaire.begin(), inventaire.end(), "gant") != inventaire.end())
+					if (possede("gant"))
 					{
 						if (porte2_ouverte) std::cout << "Vous avez déjà cherché dans la chambre !\n";
 						else
@@ -164,7 +162,7 @@ void deplacements(std::string commande)
 				}
 				else
 				{
-					if (std::find(inventaire.begin(), inventaire.end(), "gant") != inventaire.end())
+					if (possede("gant"))
 					{
 						if (porte1_ouverte) std::cout << "Vous avez déjà cherché dans la salle de bain !\n";
 						else
@@ -196,16 +194,8 @@ void deplacements(std::string commande)
 			case 0:
 				if (commande == "sud")
 				{
-					if (changement_niveau)
-					{
-						std::cout << "";
-						changement_niveau = false;
-					}
-					else
-					{
-						std::cout << "Vous pénétrez dans l'ascenseur...\n\n";
-						changer_salle(1);
-					}
+					std::cout << "Vous pénétrez dans l'ascenseur...\n\n";
+					changer_salle(1);
 				}
 				else std::cout << "Il n'y a pas de porte dans cette direction. Pour sortir, prenez l'ascenseur au sud.\n";
 				break;
@@ -224,6 +214,7 @@ void deplacements(std::string commande)
 							else
 							{
 								std::cout << "VEUILLEZ DIRE LE MOT DE PASSE...\n";
+								std::string mdp;
 								std::getline(std::cin, mdp);
 								if (mdp == "alphabetatango")
 								{
@@ -231,7 +222,6 @@ void deplacements(std::string commande)
 									acces_moteur = true;
 								}
 								else std::cout << "MOT DE PASSE INCORRECT. ACCÈS REFUSÉ.\n";
-								valeur_entree = true;
 							}
 							break;
 
@@ -407,7 +397,7 @@ void deplacements(std::string commande)
 				{
 					std::cout << "Vous prenez la porte est...\n";
 					changer_salle(13);
-					if (!salle_d_eau) salle_d_eau = true;
+					salle_d_eau = true;
 				}
 				break;
 
@@ -566,10 +556,7 @@ void deplacements(std::string commande)
 
 	else if (niveau == 3)
 	{
-		/*switch (num_salle)
-		{
-
-		}*/
+		// Le niveau 3 reste à écrire
 		std::cout << "To do.";
 	}
 }

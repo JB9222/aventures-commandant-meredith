@@ -1,28 +1,19 @@
 #pragma once
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <string>
-#include <stdbool.h>
-#include <conio.h>
-#include <locale>
+#include <algorithm>
 #include <iostream>
-#include <sstream>
+#include <string>
 #include <vector>
 
-extern int niveau;	   // Variable globale qui permet d'indiquer le niveau du jeu
-extern int num_salle; // Variable globale qui permet d'indiquer le numéro de la salle
+extern int niveau;    // Niveau du jeu en cours
+extern int num_salle; // Numéro de la salle où se trouve le joueur
 
-extern std::string mdp; // Pour quand il faut entrer des valeurs
-
-extern std::vector<std::string> inventaire; // Vecteur personnifiant le contenu de l'inventaire
-extern std::vector<std::string> objets_pris; // Vecteur contenant tous les objets déjà récupérés
+extern std::vector<std::string> inventaire;  // Contenu de l'inventaire
+extern std::vector<std::string> objets_pris; // Tous les objets déjà récupérés (même ceux qui ont été utilisés depuis)
 
 extern int num_etage_spacerunner; // de -1 (pour le moteur supralumique) à 4 (la passerelle)
 
-extern bool chocolat; // Au début du jeu, le héros a un chocolat dans son inventaire
-
-extern bool acces_trone;	  // Au début du jeu, on ne peut pas accéder à la salle du trône
+extern bool acces_trone;     // Au début du jeu, on ne peut pas accéder à la salle du trône
 extern bool acces_cuisines;  // Au début du jeu, on ne peut pas accéder aux cuisines
 extern bool acces_salle3;    // Au début du jeu, on ne peut pas accéder à la salle numéro 3 du niveau 2
 extern bool acces_salle4;    // Au début du jeu, on ne peut pas accéder à la salle numéro 4 du niveau 2
@@ -31,25 +22,24 @@ extern bool acces_salle19;   // Au début du jeu, on ne peut pas accéder à la 
 extern bool acces_moteur;    // Au début du jeu, on ne peut pas accéder à la salle des machines
 extern bool acces_femmes;    // Au début du jeu, on ne peut pas accéder à la salle d'eau des femmes
 
-extern bool princesse;		 // Ce booléen permet d'indiquer si le joueur est allé parler à la Princesse Roryn ou pas
-extern bool porte1_ouverte; // Ce booléen permet d'indiquer si le joueur est allé fouiller dans la salle de bains de la Princesse Roryn pas
-extern bool porte2_ouverte; // Ce booléen permet d'indiquer si le joueur est allé fouiller dans la chambre de la Princesse Roryn ou pas
+extern bool princesse;      // Le joueur est-il allé parler à la Princesse Roryn ?
+extern bool porte1_ouverte; // Le joueur a-t-il fouillé la salle de bains de la Princesse Roryn ?
+extern bool porte2_ouverte; // Le joueur a-t-il fouillé la chambre de la Princesse Roryn ?
 
-extern bool salle_d_eau; // Ce booléen permet d'indiquer si le joueur est entré dans la salle d'eau du Spacerunner
-extern bool chat_parti; // Ce booléen permet d'indiquer si le joueur a fait fuir Félicie le chat
-extern bool coffre_ouvert; // Ce booléen permet d'indiquer si le joueur a ouvert le coffre-fort dans l'infirmerie
-extern bool couvercle_debloque;   // Ce booléen permet d'indiquer si le joueur a débloqué le couvercle
-extern bool tube_change;          // Ce booléen permet d'indiquer si le joueur a changé le tube d'antimatière
-extern bool compartiment_nettoye; // Ce booléen permet d'indiquer si le joueur a nettoyé le compartiment avec la serviette
-extern bool moteur_repare;        // Ce booléen permet d'indiquer si le joueur a réparé le moteur ou pas
-extern bool remonte_passerelle;   // Ce booléen permet d'indiquer si le joueur a remonté la nouvelle de la réparation du moteur sur la passerelle ou non
-extern bool decollage_possible;   // Ce booléen permet d'indiquer si le joueur a donné à Detmer et van Houten les deux objets qu'ils réclamaient et que désormais plus rien ne s'oppose au décollage du Spacerunner
+extern bool salle_d_eau;          // Le joueur est-il entré dans la salle d'eau du Spacerunner ?
+extern bool chat_parti;           // Le joueur a-t-il fait fuir Félicie le chat ?
+extern bool coffre_ouvert;        // Le joueur a-t-il ouvert le coffre-fort de l'infirmerie ?
+extern bool couvercle_debloque;   // Le joueur a-t-il débloqué le couvercle ?
+extern bool tube_change;          // Le joueur a-t-il changé le tube d'antimatière ?
+extern bool compartiment_nettoye; // Le joueur a-t-il nettoyé le compartiment avec la serviette ?
+extern bool moteur_repare;        // Le joueur a-t-il réparé le moteur ?
+extern bool remonte_passerelle;   // Le joueur a-t-il annoncé la réparation du moteur sur la passerelle ?
+extern bool decollage_possible;   // Detmer et van Houten ont-ils reçu ce qu'ils réclamaient ? Plus rien ne s'oppose alors au décollage
 
-extern bool changement_niveau; // Ce booléen permet d'indiquer que le joueur est passé au niveau suivant (cela empêche un bug qui faisait exécuter automatiquement des commandes de la salle)
-extern bool niveau1_fini;		// Ce booléen permet d'indiquer que le joueur a terminé le niveau 1
-extern bool niveau2_fini;		// Ce booléen permet d'indiquer que le joueur a terminé le niveau 2
+extern bool jeu_fini; // Le joueur a-t-il terminé le jeu ?
 
-extern bool valeur_entree; // Pour le debuggage
-
-extern bool jeu_fini; // Ce booléen permet d'indiquer si le joueur a terminé le jeu
-
+// Petites fonctions pour manipuler l'inventaire
+bool possede(const std::string& objet);       // L'objet est-il dans l'inventaire ?
+bool deja_pris(const std::string& objet);     // L'objet a-t-il déjà été récupéré (qu'il soit encore dans l'inventaire ou non) ?
+bool deja_utilise(const std::string& objet);  // L'objet a-t-il été récupéré puis utilisé (il n'est plus dans l'inventaire) ?
+void ramasser(const std::string& objet);      // Ajoute l'objet à l'inventaire et le marque comme récupéré

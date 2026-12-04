@@ -303,7 +303,7 @@ void ascenseur(std::string etage)
 	{
 		etage_temp = stoi(etage);
 	}
-	catch (int error)
+	catch (const std::exception&) // stoi échoue si on tape autre chose qu'un nombre
 	{
 		etage_temp = -2;
 	}

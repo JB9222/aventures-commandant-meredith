@@ -111,13 +111,13 @@ void utiliser(std::string nom)
                 inventaire.erase(position);
 
                 bool poudre = std::find(inventaire.begin(), inventaire.end(), "poudre") != inventaire.end();
-                bool poudre_pris = std::find(objets_pris.begin(), objets_pris.end(), "poudre") == objets_pris.end();
+                bool poudre_pris = std::find(objets_pris.begin(), objets_pris.end(), "poudre") != objets_pris.end();
                 bool feuilles = std::find(inventaire.begin(), inventaire.end(), "feuilles") != inventaire.end();
-                bool feuilles_pris = std::find(objets_pris.begin(), objets_pris.end(), "feuilles") == objets_pris.end();
+                bool feuilles_pris = std::find(objets_pris.begin(), objets_pris.end(), "feuilles") != objets_pris.end();
                 bool eau = std::find(inventaire.begin(), inventaire.end(), "eau") != inventaire.end();
-                bool eau_pris = std::find(objets_pris.begin(), objets_pris.end(), "eau") == objets_pris.end();
+                bool eau_pris = std::find(objets_pris.begin(), objets_pris.end(), "eau") != objets_pris.end();
                 bool poulpe = std::find(inventaire.begin(), inventaire.end(), "poulpe") != inventaire.end();
-                bool poulpe_pris = std::find(objets_pris.begin(), objets_pris.end(), "poulpe") == objets_pris.end();
+                bool poulpe_pris = std::find(objets_pris.begin(), objets_pris.end(), "poulpe") != objets_pris.end();
                 if (poudre_pris && !poudre && feuilles_pris && !feuilles && eau_pris && !eau && poulpe_pris && !poulpe)
                 {
                     micro_ondes();
@@ -132,13 +132,13 @@ void utiliser(std::string nom)
                 inventaire.erase(position);
 
                 bool poudre = std::find(inventaire.begin(), inventaire.end(), "poudre") != inventaire.end();
-                bool poudre_pris = std::find(objets_pris.begin(), objets_pris.end(), "poudre") == objets_pris.end();
+                bool poudre_pris = std::find(objets_pris.begin(), objets_pris.end(), "poudre") != objets_pris.end();
                 bool feuilles = std::find(inventaire.begin(), inventaire.end(), "feuilles") != inventaire.end();
-                bool feuilles_pris = std::find(objets_pris.begin(), objets_pris.end(), "feuilles") == objets_pris.end();
+                bool feuilles_pris = std::find(objets_pris.begin(), objets_pris.end(), "feuilles") != objets_pris.end();
                 bool eau = std::find(inventaire.begin(), inventaire.end(), "eau") != inventaire.end();
-                bool eau_pris = std::find(objets_pris.begin(), objets_pris.end(), "eau") == objets_pris.end();
+                bool eau_pris = std::find(objets_pris.begin(), objets_pris.end(), "eau") != objets_pris.end();
                 bool poulpe = std::find(inventaire.begin(), inventaire.end(), "poulpe") != inventaire.end();
-                bool poulpe_pris = std::find(objets_pris.begin(), objets_pris.end(), "poulpe") == objets_pris.end();
+                bool poulpe_pris = std::find(objets_pris.begin(), objets_pris.end(), "poulpe") != objets_pris.end();
                 if (poudre_pris && !poudre && feuilles_pris && !feuilles && eau_pris && !eau && poulpe_pris && !poulpe)
                 {
                     micro_ondes();
@@ -153,13 +153,13 @@ void utiliser(std::string nom)
                 inventaire.erase(position);
 
                 bool poudre = std::find(inventaire.begin(), inventaire.end(), "poudre") != inventaire.end();
-                bool poudre_pris = std::find(objets_pris.begin(), objets_pris.end(), "poudre") == objets_pris.end();
+                bool poudre_pris = std::find(objets_pris.begin(), objets_pris.end(), "poudre") != objets_pris.end();
                 bool feuilles = std::find(inventaire.begin(), inventaire.end(), "feuilles") != inventaire.end();
-                bool feuilles_pris = std::find(objets_pris.begin(), objets_pris.end(), "feuilles") == objets_pris.end();
+                bool feuilles_pris = std::find(objets_pris.begin(), objets_pris.end(), "feuilles") != objets_pris.end();
                 bool eau = std::find(inventaire.begin(), inventaire.end(), "eau") != inventaire.end();
-                bool eau_pris = std::find(objets_pris.begin(), objets_pris.end(), "eau") == objets_pris.end();
+                bool eau_pris = std::find(objets_pris.begin(), objets_pris.end(), "eau") != objets_pris.end();
                 bool poulpe = std::find(inventaire.begin(), inventaire.end(), "poulpe") != inventaire.end();
-                bool poulpe_pris = std::find(objets_pris.begin(), objets_pris.end(), "poulpe") == objets_pris.end();
+                bool poulpe_pris = std::find(objets_pris.begin(), objets_pris.end(), "poulpe") != objets_pris.end();
                 if (poudre_pris && !poudre && feuilles_pris && !feuilles && eau_pris && !eau && poulpe_pris && !poulpe)
                 {
                     micro_ondes();
@@ -236,13 +236,13 @@ void utiliser(std::string nom)
                 inventaire.erase(position);
 
                 bool poudre = std::find(inventaire.begin(), inventaire.end(), "poudre") != inventaire.end();
-                bool poudre_pris = std::find(objets_pris.begin(), objets_pris.end(), "poudre") == objets_pris.end();
+                bool poudre_pris = std::find(objets_pris.begin(), objets_pris.end(), "poudre") != objets_pris.end();
                 bool feuilles = std::find(inventaire.begin(), inventaire.end(), "feuilles") != inventaire.end();
-                bool feuilles_pris = std::find(objets_pris.begin(), objets_pris.end(), "feuilles") == objets_pris.end();
+                bool feuilles_pris = std::find(objets_pris.begin(), objets_pris.end(), "feuilles") != objets_pris.end();
                 bool eau = std::find(inventaire.begin(), inventaire.end(), "eau") != inventaire.end();
-                bool eau_pris = std::find(objets_pris.begin(), objets_pris.end(), "eau") == objets_pris.end();
+                bool eau_pris = std::find(objets_pris.begin(), objets_pris.end(), "eau") != objets_pris.end();
                 bool poulpe = std::find(inventaire.begin(), inventaire.end(), "poulpe") != inventaire.end();
-                bool poulpe_pris = std::find(objets_pris.begin(), objets_pris.end(), "poulpe") == objets_pris.end();
+                bool poulpe_pris = std::find(objets_pris.begin(), objets_pris.end(), "poulpe") != objets_pris.end();
                 if (poudre_pris && !poudre && feuilles_pris && !feuilles && eau_pris && !eau && poulpe_pris && !poulpe)
                 {
                     micro_ondes();

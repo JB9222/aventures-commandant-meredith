@@ -139,7 +139,7 @@ void prendre()
 				break;
 
 			case 13:
-				if (acces_femmes && std::find(objets_pris.begin(), objets_pris.end(), "clé2") != objets_pris.end())
+				if (acces_femmes && std::find(objets_pris.begin(), objets_pris.end(), "clé2") == objets_pris.end())
 				{
 					std::cout << "En inspectant les cabines de douche des femmes, vous trouvez une clé magnétique avec un '2' marqué dessus.\n";
 					std::cout << "Mais qu'est-ce que ça fait là ??\n";
@@ -205,6 +205,15 @@ void prendre()
 					std::cout << "(Et aussi parce que vous éprouvez une aversion totale pour les fusils à photons depuis votre entraînement militaire infernal à\nl'Académie des Uniformes Rouges...)\n";
 					objets_pris.push_back("pistolet");
 					inventaire.push_back("pistolet");
+
+					// Si la carte et la potion ont déjà été données, plus rien n'empêche le décollage
+					bool carte_donnee = std::find(objets_pris.begin(), objets_pris.end(), "carte") != objets_pris.end() && std::find(inventaire.begin(), inventaire.end(), "carte") == inventaire.end();
+					bool potion_donnee = std::find(objets_pris.begin(), objets_pris.end(), "potion") != objets_pris.end() && std::find(inventaire.begin(), inventaire.end(), "potion") == inventaire.end();
+					if (carte_donnee && potion_donnee)
+					{
+						std::cout << "Le Spacerunner peut (enfin) décoller. Parlez au pilote pour enclencher la procédure.\n";
+						decollage_possible = true;
+					}
 				}
 				break;
 

@@ -174,9 +174,9 @@ void parler()
 						niveau = 3;
 						num_salle = 0;
 						afficher_intro_niveau3();
-						afficher_description_salle();
-						changement_niveau = true;
-						niveau2_fini = true;
+						// Le niveau 3 n'est pas encore écrit : le jeu se termine ici pour l'instant.
+						// Quand il le sera, remplacer la ligne suivante par afficher_description_salle();
+						jeu_fini = true;
 					}
 					else if (moteur_repare)
 					{

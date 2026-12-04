@@ -1,0 +1,151 @@
+non
+parler
+ouest
+nord
+nord
+parler
+sud
+ouest
+prendre
+est
+sud
+utiliser cle
+sud
+prendre
+nord
+utiliser journal
+ouest
+prendre
+est
+nord
+nord
+est
+ouest
+sud
+sud
+2
+nord
+est
+ouest
+ouest
+prendre
+est
+sud
+4
+nord
+parler
+Sugar
+sud
+2
+nord
+est
+utiliser cle4
+prendre
+ouest
+sud
+3
+nord
+prendre
+utiliser cle2
+ouest
+sud
+prendre
+nord
+ouest
+prendre
+est
+est
+est
+sud
+prendre
+nord
+nord
+prendre
+sud
+est
+prendre
+ouest
+ouest
+ouest
+utiliser cle3
+nord
+prendre
+sud
+est
+sud
+1
+nord
+ouest
+prendre
+est
+sud
+0
+nord
+utiliser cle1
+est
+nord
+utiliser pain
+prendre
+sud
+ouest
+ouest
+noiamyourfather
+prendre
+utiliser dossiers
+2
+nord
+prendre
+sud
+est
+sud
+1
+nord
+ouest
+utiliser pied-de-biche
+ouest
+prendre
+est
+est
+sud
+-1
+nord
+alphabetatango
+nord
+utiliser pied-de-biche
+prendre
+utiliser tube
+utiliser serviette
+utiliser couvercle
+sud
+4
+nord
+parler
+Sugar
+parler
+Corbin
+utiliser carte
+sud
+1
+nord
+est
+utiliser bol
+utiliser poudre
+utiliser feuilles
+utiliser eau
+utiliser poulpe
+ouest
+sud
+4
+nord
+utiliser potion
+sud
+0
+nord
+est
+prendre
+ouest
+sud
+4
+nord
+parler
+Brody

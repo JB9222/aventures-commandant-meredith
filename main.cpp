@@ -33,7 +33,7 @@ void commandes(std::string commande, std::string nom)
 int entrer_commande()
 {
 	std::cout << "\n--> ";
-	std::getline(std::cin, ligne);
+	if (!std::getline(std::cin, ligne)) return 0; // Plus rien à lire (fenêtre fermée, Ctrl+Z...) : on quitte
 
 	std::string commande = ligne;
 	std::string nom;
@@ -48,7 +48,8 @@ int entrer_commande()
 		nom = token_nom;
 
 		// Pour corriger un bug de compréhension du caractère "é"
-		if (nom.find("cl") != std::string::npos) nom.replace(0, 3, "clé");
+		// (seulement pour les mots qui commencent par "cle", sinon "couvercle" devenait "clévercle")
+		if (nom.rfind("cle", 0) == 0) nom.replace(0, 3, "clé");
 	}
 
 	if (!commande.empty())

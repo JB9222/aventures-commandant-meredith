@@ -1,6 +1,6 @@
 #include "global.h"
 
-extern int niveau = 2;	   // Variable globale qui permet d'indiquer le niveau du jeu
+extern int niveau = 1;	   // Variable globale qui permet d'indiquer le niveau du jeu
 extern int num_salle = 0; // Variable globale qui permet d'indiquer le numéro de la salle
 
 extern std::string mdp = ""; // Pour quand il faut entrer des valeurs

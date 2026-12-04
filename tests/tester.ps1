@@ -11,7 +11,9 @@ $echecs = 0
 foreach ($partie in Get-ChildItem (Join-Path $PSScriptRoot "solution*.txt")) {
     $sortie = [IO.Path]::GetTempFileName()
     $p = Start-Process $jeu -RedirectStandardInput $partie.FullName -RedirectStandardOutput $sortie -NoNewWindow -PassThru
-    if (-not $p.WaitForExit(20000)) { $p.Kill(); $resultat = "ÉCHEC (bloqué)" }
+    $termine = $p.WaitForExit(20000)
+    if ($termine) { $p.WaitForExit() } # attend aussi que toute la sortie du jeu soit écrite dans le fichier (nécessaire sous Linux et Mac)
+    if (-not $termine) { $p.Kill(); $resultat = "ÉCHEC (bloqué)" }
     elseif (Select-String -Path $sortie -Pattern "Vous avez gagné" -Encoding UTF8 -Quiet) { $resultat = "OK" }
     else { $resultat = "ÉCHEC (pas de victoire)" }
     Write-Host ("{0,-35} {1}" -f $partie.Name, $resultat)

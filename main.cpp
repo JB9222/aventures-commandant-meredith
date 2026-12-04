@@ -5,9 +5,8 @@
 #include "commandes.h"
 #include "global.h"
 #include "saisie.h"
-#include <clocale>
+#include "systeme.h"
 #include <sstream>
-#include <windows.h>
 
 // Lit et exécute une commande. Renvoie false quand le joueur veut quitter.
 bool entrer_commande()
@@ -31,16 +30,7 @@ bool entrer_commande()
 
 int main()
 {
-	// Affiche le texte de la console en jaune (hommage à Star Wars)
-	HANDLE std_output_handle = GetStdHandle(STD_OUTPUT_HANDLE);
-	CONSOLE_SCREEN_BUFFER_INFO console_screen_buffer_info;
-	if (GetConsoleScreenBufferInfo(std_output_handle, &console_screen_buffer_info))
-	{
-		WORD jaune = (console_screen_buffer_info.wAttributes & 0xF0) + (14 & 0x0F); // 14 : jaune
-		SetConsoleTextAttribute(std_output_handle, jaune);
-	}
-
-	setlocale(LC_ALL, ".UTF8"); // Permet à la console d'afficher des caractères avec des accents
+	preparer_console(); // Texte en jaune, accents
 
 	// Message qui s'affiche au lancement du programme
 	std::cout <<
@@ -74,5 +64,6 @@ int main()
 			"[Appuyez sur n'importe quelle touche du clavier pour quitter le jeu.]\n";
 		std::cin.get();
 	}
+	restaurer_console();
 	return 0;
 }

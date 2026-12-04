@@ -11,7 +11,7 @@
 
 static const Salle& salle_actuelle()
 {
-	static const Salle a_ecrire; // Le niveau 3 reste à écrire
+	static const Salle a_ecrire{}; // Le niveau 3 reste à écrire
 	if (niveau == 1) return niveau1::salle(num_salle);
 	if (niveau == 2) return niveau2::salle(num_salle);
 	return a_ecrire;

@@ -1,8 +1,11 @@
-﻿# Joue automatiquement chaque partie de tests\solution*.txt et vérifie qu'elle se termine par la victoire.
-# Utilisation (depuis le dossier du jeu, après avoir compilé) :  powershell -File tests\tester.ps1
+﻿# Joue automatiquement chaque partie de tests/solution*.txt et vérifie qu'elle se termine par la victoire.
+# Utilisation (depuis le dossier du jeu, après avoir compilé) :
+#   Windows      : powershell -File tests\tester.ps1
+#   Linux ou Mac : pwsh tests/tester.ps1
 $racine = Split-Path $PSScriptRoot -Parent
-$jeu = Join-Path $racine "build\TextAdventure.exe"
-if (-not (Test-Path $jeu)) { Write-Host "Compilez d'abord le jeu (Ctrl+Maj+B dans VS Code)."; exit 1 }
+$jeu = [IO.Path]::Combine($racine, "build", "TextAdventure")
+if (Test-Path "$jeu.exe") { $jeu = "$jeu.exe" } # Windows
+if (-not (Test-Path $jeu)) { Write-Host "Compilez d'abord le jeu (Ctrl+Maj+B dans VS Code, ou make)."; exit 1 }
 
 $echecs = 0
 foreach ($partie in Get-ChildItem (Join-Path $PSScriptRoot "solution*.txt")) {

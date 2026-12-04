@@ -128,74 +128,91 @@ void afficher_inventaire()
 	for (const std::string& objet : inventaire) std::cout << "- " << objet << "\n";
 }
 
-void afficher_dossier(const std::string& dossier)
+// Les dossiers médicaux des officiers, dans l'ordre du menu de l'objet 'dossiers'
+struct Dossier
 {
-	// Les options possibles quand le joueur utilise l'objet 'dossiers'
-	if (dossier == "1")
+	const char* nom;
+	const char* prenoms;
+	const char* sexe;
+	const char* origines;
+	const char* nationalites;
+	const char* rang;
+	const char* profession;
+	const char* visite_medicale;
+};
+
+static const Dossier dossiers[] = {
 	{
-		std::cout << "NOM : Meredith\n";
-		std::cout << "PRÉNOMS : Lance Quincy\n";
-		std::cout << "SEXE : M\n";
-		std::cout << "ORIGINES : Douvres, Royaume-Uni, TERRE, SYSTÈME SOLAIRE\n";
-		std::cout << "NATIONALITÉ : Terrienne (Britannique)\n";
-		std::cout << "RANG : Commandant\n";
-		std::cout << "PROFESSION À BORD DU SPACERUNNER : Premier officier et chef de toutes les unités et opérations\n";
-		std::cout << "COMPTE-RENDU DE LA DERNIÈRE VISITE MÉDICALE : Apte au combat. Devrait consommer plus de compléments alimentaires pour compenser son\nmanque de vitamine D.\n";
-	}
-	else if (dossier == "2")
+		"Meredith", "Lance Quincy", "M",
+		"Douvres, Royaume-Uni, TERRE, SYSTÈME SOLAIRE",
+		"Terrienne (Britannique)",
+		"Commandant",
+		"Premier officier et chef de toutes les unités et opérations",
+		"Apte au combat. Devrait consommer plus de compléments alimentaires pour compenser son\nmanque de vitamine D.",
+	},
 	{
-		std::cout << "NOM : van Houten\n";
-		std::cout << "PRÉNOM : Sugar\n";
-		std::cout << "SEXE : F\n";
-		std::cout << "ORIGINES : Ex-colonie terrienne BÉTELGEUSE-1, SYSTÈME BÉTELGEUSIEN\n";
-		std::cout << "NATIONALITÉ : Bételgeusienne\n";
-		std::cout << "RANG : Lieutenant Commandeur\n";
-		std::cout << "PROFESSION À BORD DU SPACERUNNER : Officier en second\n";
-		std::cout << "COMPTE-RENDU DE LA DERNIÈRE VISITE MÉDICALE : Apte au combat. Mais elle commence à consommer de la potion de Mère-Nature à des doses qui risquent d'être dangereuses y compris pour un Bételgeusien en parfaite santé.\n";
-	}
-	else if (dossier == "3")
+		"van Houten", "Sugar", "F",
+		"Ex-colonie terrienne BÉTELGEUSE-1, SYSTÈME BÉTELGEUSIEN",
+		"Bételgeusienne",
+		"Lieutenant Commandeur",
+		"Officier en second",
+		"Apte au combat. Mais elle commence à consommer de la potion de Mère-Nature à des doses qui risquent d'être dangereuses y compris pour un Bételgeusien en parfaite santé.",
+	},
 	{
-		std::cout << "NOM : Wong\n";
-		std::cout << "PRÉNOM : Benjamin\n";
-		std::cout << "SEXE : M\n";
-		std::cout << "ORIGINES : Vénusia, VÉNUS, SYSTÈME SOLAIRE\n";
-		std::cout << "NATIONALITÉS : Terrienne (Chinoise), Vénusienne\n";
-		std::cout << "RANG : Lieutenant\n";
-		std::cout << "PROFESSION À BORD DU SPACERUNNER : Ingénieur\n";
-		std::cout << "COMPTE-RENDU DE LA DERNIÈRE VISITE MÉDICALE : Apte au combat. RAS.\n";
-	}
-	else if (dossier == "4")
+		"Wong", "Benjamin", "M",
+		"Vénusia, VÉNUS, SYSTÈME SOLAIRE",
+		"Terrienne (Chinoise), Vénusienne",
+		"Lieutenant",
+		"Ingénieur",
+		"Apte au combat. RAS.",
+	},
 	{
-		std::cout << "NOM : Detmer\n";
-		std::cout << "PRÉNOMS : Brody Maurice\n";
-		std::cout << "SEXE : M\n";
-		std::cout << "ORIGINES : Seattle, Etats-Unis, TERRE, SYSTÈME SOLAIRE\n";
-		std::cout << "NATIONALITÉ : Terrienne (Américaine)\n";
-		std::cout << "RANG : Lieutenant\n";
-		std::cout << "PROFESSION À BORD DU SPACERUNNER : Pilote\n";
-		std::cout << "COMPTE-RENDU DE LA DERNIÈRE VISITE MÉDICALE : Apte au combat. Lui ai prescrit un anti-histaminique.\n";
-	}
-	else if (dossier == "5")
+		"Detmer", "Brody Maurice", "M",
+		"Seattle, Etats-Unis, TERRE, SYSTÈME SOLAIRE",
+		"Terrienne (Américaine)",
+		"Lieutenant",
+		"Pilote",
+		"Apte au combat. Lui ai prescrit un anti-histaminique.",
+	},
 	{
-		std::cout << "NOM : Brett\n";
-		std::cout << "PRÉNOMS : Amelia Deneb\n";
-		std::cout << "SEXE : F\n";
-		std::cout << "ORIGINES : Milan, Italie, TERRE, SYSTÈME SOLAIRE\n";
-		std::cout << "NATIONALITÉ : Terrienne (Italo-américaine)\n";
-		std::cout << "RANG : Lieutenant\n";
-		std::cout << "PROFESSION À BORD DU SPACERUNNER : Copilote\n";
-		std::cout << "COMPTE-RENDU DE LA DERNIÈRE VISITE MÉDICALE : Apte au combat. Lui ai soigné une légère griffure provoquée par Félicie.\n";
-	}
-	else if (dossier == "6")
+		"Brett", "Amelia Deneb", "F",
+		"Milan, Italie, TERRE, SYSTÈME SOLAIRE",
+		"Terrienne (Italo-américaine)",
+		"Lieutenant",
+		"Copilote",
+		"Apte au combat. Lui ai soigné une légère griffure provoquée par Félicie.",
+	},
 	{
-		std::cout << "NOM : Lawrence\n";
-		std::cout << "PRÉNOM : Edgar\n";
-		std::cout << "SEXE : M\n";
-		std::cout << "ORIGINES : Chirontown, Alpha Centauri Bb, SYSTÈME ALPHA-CENTAURIEN B\n";
-		std::cout << "NATIONALITÉ : Alpha-Centaurienne\n";
-		std::cout << "RANG : Lieutenant\n";
-		std::cout << "PROFESSION À BORD DU SPACERUNNER : Timonier\n";
-		std::cout << "COMPTE-RENDU DE LA DERNIÈRE VISITE MÉDICALE : Apte au combat. RAS.\n";
+		"Lawrence", "Edgar", "M",
+		"Chirontown, Alpha Centauri Bb, SYSTÈME ALPHA-CENTAURIEN B",
+		"Alpha-Centaurienne",
+		"Lieutenant",
+		"Timonier",
+		"Apte au combat. RAS.",
+	},
+};
+
+// "PRÉNOM" ou "PRÉNOMS" selon qu'il y en a un ou plusieurs (séparés par 'separateur')
+static std::string etiquette(const std::string& singulier, const std::string& valeur, char separateur)
+{
+	return valeur.find(separateur) == std::string::npos ? singulier : singulier + "S";
+}
+
+void afficher_dossier(const std::string& choix)
+{
+	// Le joueur tape le numéro du dossier, de 1 à 6
+	if (choix.size() != 1 || choix[0] < '1' || choix[0] > '6')
+	{
+		std::cout << "Ce dossier n'existe pas !\n";
+		return;
 	}
-	else std::cout << "Ce dossier n'existe pas !\n";
+	const Dossier& d = dossiers[choix[0] - '1'];
+	std::cout << "NOM : " << d.nom << "\n";
+	std::cout << etiquette("PRÉNOM", d.prenoms, ' ') << " : " << d.prenoms << "\n";
+	std::cout << "SEXE : " << d.sexe << "\n";
+	std::cout << "ORIGINES : " << d.origines << "\n";
+	std::cout << etiquette("NATIONALITÉ", d.nationalites, ',') << " : " << d.nationalites << "\n";
+	std::cout << "RANG : " << d.rang << "\n";
+	std::cout << "PROFESSION À BORD DU SPACERUNNER : " << d.profession << "\n";
+	std::cout << "COMPTE-RENDU DE LA DERNIÈRE VISITE MÉDICALE : " << d.visite_medicale << "\n";
 }

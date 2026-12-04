@@ -11,12 +11,14 @@ void afficher_aide()
 		"Liste des commandes :\n"
 		"- Pour se déplacer, utiliser les commandes 'nord', 'sud', 'est', 'ouest'\n"
 		"- 'aide' : affiche la liste des commandes possibles\n"
+		"- 'charger' : reprend la partie sauvegardée\n"
 		"- 'examiner' (suivi du nom de l'objet) : affiche la description d'un objet de l'inventaire\n"
 		"- 'inventaire' : affiche le contenu de l'inventaire\n"
 		"- 'parler' : parler à une personne présente dans la salle\n"
 		"- 'prendre' : ajouter à l'inventaire un objet présent dans la salle\n"
-		"- 'quitter' : quitter le jeu (attention, il n'y a pas de sauvegarde !)\n"
+		"- 'quitter' : quitter le jeu (pensez à sauvegarder avant !)\n"
 		"- 'regarder' : affiche une description de la pièce\n"
+		"- 'sauvegarder' : enregistre la partie en cours\n"
 		"- 'utiliser' (suivi du nom de l'objet) : utiliser un objet de l'inventaire. L'objet disparaît ensuite de l'inventaire\n";
 }
 

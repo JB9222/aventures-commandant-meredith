@@ -1,6 +1,7 @@
 #include "affichage.h"
 #include "commandes.h"
 #include "global.h"
+#include "sauvegarde.h"
 #include "niveau2.h"
 #include "saisie.h"
 
@@ -36,6 +37,32 @@ static bool moteur_repare = false;        // Le couvercle a-t-il été remis en 
 
 static bool remonte_passerelle = false;   // Le joueur a-t-il annoncé la réparation du moteur sur la passerelle ?
 static bool decollage_possible = false;   // Plus rien ne s'oppose au décollage : il suffit de parler au pilote
+
+// Les variables enregistrées par la commande 'sauvegarder'.
+// Toute nouvelle variable d'état du niveau doit aussi être ajoutée ici.
+static const VariableSauvegardee variables[] = {
+	{ "etage_ascenseur",              &etage_ascenseur },
+	{ "acces_salle_de_vie_officiers", &acces_salle_de_vie_officiers },
+	{ "acces_chambre_wong",           &acces_chambre_wong },
+	{ "acces_salle_d_eau_femmes",     &acces_salle_d_eau_femmes },
+	{ "acces_infirmerie",             &acces_infirmerie },
+	{ "acces_cuisines",               &acces_cuisines },
+	{ "acces_salle_des_machines",     &acces_salle_des_machines },
+	{ "salle_d_eau_visitee",          &salle_d_eau_visitee },
+	{ "chat_parti",                   &chat_parti },
+	{ "coffre_ouvert",                &coffre_ouvert },
+	{ "couvercle_debloque",           &couvercle_debloque },
+	{ "tube_change",                  &tube_change },
+	{ "compartiment_nettoye",         &compartiment_nettoye },
+	{ "moteur_repare",                &moteur_repare },
+	{ "remonte_passerelle",           &remonte_passerelle },
+	{ "decollage_possible",           &decollage_possible },
+};
+
+std::span<const VariableSauvegardee> variables_a_sauvegarder()
+{
+	return variables;
+}
 
 // ============================================================
 // Fonctions utilisées par plusieurs salles

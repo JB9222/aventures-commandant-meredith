@@ -1,2 +1,5 @@
 # Fichiers générés par la compilation
 build/
+
+# Partie sauvegardée par le joueur
+sauvegarde.txt

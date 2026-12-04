@@ -5,6 +5,7 @@
 #include "niveau2.h"
 #include "saisie.h"
 #include "salle.h"
+#include "sauvegarde.h"
 
 // Chaque commande est transmise à la salle où se trouve le joueur.
 // Les salles elles-mêmes sont décrites dans niveau1.cpp et niveau2.cpp.
@@ -156,6 +157,8 @@ void commandes(const std::string& commande, const std::string& nom)
 		else prendre_default();
 	}
 	else if (commande == "regarder") afficher_description_salle();
+	else if (commande == "sauvegarder") sauvegarder();
+	else if (commande == "charger") charger();
 	else if (commande == "utiliser") utiliser(nom);
 	else std::cout << "Je ne connais pas la commande '" << commande << "'. Tapez 'aide' pour lire la liste des commandes.\n";
 }

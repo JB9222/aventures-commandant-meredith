@@ -1,6 +1,8 @@
 #pragma once
 
 #include "salle.h"
+#include "sauvegarde.h"
+#include <span>
 
 // Niveau 2 : le Spacerunner
 namespace niveau2
@@ -35,6 +37,9 @@ namespace niveau2
 	};
 
 	const Salle& salle(int num);
+
+	// Les variables du niveau, pour la sauvegarde
+	std::span<const VariableSauvegardee> variables_a_sauvegarder();
 
 	// Detmer a-t-il reçu la carte et van Houten sa potion ?
 	bool carte_et_potion_donnees();

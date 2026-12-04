@@ -1,6 +1,7 @@
 #include "affichage.h"
 #include "commandes.h"
 #include "global.h"
+#include "sauvegarde.h"
 #include "niveau1.h"
 #include "niveau2.h"
 
@@ -19,6 +20,21 @@ static bool acces_cuisines = false;         // La porte sud de la salle de bal a
 static bool gant_demande = false;           // Roryn a-t-elle demandé au joueur d'aller chercher son gant ?
 static bool salle_de_bain_fouillee = false; // Le joueur a-t-il cherché Roryn dans sa salle de bain ?
 static bool chambre_fouillee = false;       // Le joueur a-t-il cherché Roryn dans sa chambre ?
+
+// Les variables enregistrées par la commande 'sauvegarder'.
+// Toute nouvelle variable d'état du niveau doit aussi être ajoutée ici.
+static const VariableSauvegardee variables[] = {
+	{ "acces_salle_du_trone",   &acces_salle_du_trone },
+	{ "acces_cuisines",         &acces_cuisines },
+	{ "gant_demande",           &gant_demande },
+	{ "salle_de_bain_fouillee", &salle_de_bain_fouillee },
+	{ "chambre_fouillee",       &chambre_fouillee },
+};
+
+std::span<const VariableSauvegardee> variables_a_sauvegarder()
+{
+	return variables;
+}
 
 // ============================================================
 // Les jardins du palais (point de départ)

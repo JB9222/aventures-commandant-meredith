@@ -14,19 +14,30 @@ Explorez le palais royal puis votre vaisseau, le Spacerunner, parlez aux personn
 
 ## Jouer
 
-Le jeu ne fonctionne que sous **Windows** (il utilise la console Windows pour afficher le texte en jaune).
+Le jeu fonctionne sous **Windows**, **Linux** et **Mac**.
 
-### Ce qu'il faut installer
+### Sous Windows
+
+Ce qu'il faut installer :
 
 - Le compilateur C++ de Microsoft : [Build Tools for Visual Studio](https://visualstudio.microsoft.com/downloads/) (dans « Tools for Visual Studio »), avec la charge de travail **Développement Desktop en C++**.
   Visual Studio Community convient aussi.
 - [Visual Studio Code](https://code.visualstudio.com/) avec l'extension **C/C++** de Microsoft (facultatif, mais c'est le plus simple).
 
-### Compiler et lancer
+Compiler et lancer :
 
 **Avec VS Code** : ouvrez le dossier du projet et appuyez sur **F5**. Le jeu est compilé puis s'ouvre dans une fenêtre de console.
 
 **Sans VS Code** : lancez `.vscode\build.bat` depuis une invite de commandes, puis `build\TextAdventure.exe`.
+
+### Sous Linux ou Mac
+
+Il faut un compilateur C++ récent (g++ 10 ou plus, ou clang 14 ou plus ; sur Mac, il est fourni avec les outils en ligne de commande de Xcode : `xcode-select --install`). Puis, dans le dossier du jeu :
+
+```sh
+make
+build/TextAdventure
+```
 
 ## Commandes
 
@@ -42,7 +53,9 @@ Majuscules et accents sont acceptés : `Utiliser Clé1` et `utiliser cle1` revie
 | `examiner <objet>` | Décrire un objet de l'inventaire |
 | `utiliser <objet>` | Utiliser un objet de l'inventaire |
 | `aide` | Afficher la liste des commandes |
-| `quitter` | Quitter le jeu (il n'y a pas de sauvegarde !) |
+| `sauvegarder` | Enregistrer la partie (dans le fichier `sauvegarde.txt`) |
+| `charger` | Reprendre la partie enregistrée |
+| `quitter` | Quitter le jeu (pensez à sauvegarder avant !) |
 
 ## Organisation du code
 
@@ -56,6 +69,8 @@ Le jeu est organisé **par salle** : tout ce qui concerne une salle (sa descript
 | `commandes.cpp` | Transmet chaque commande à la salle où se trouve le joueur ; objets utilisables partout |
 | `affichage.cpp` | Textes qui ne dépendent pas de la salle : aide, introductions, inventaire, dossiers médicaux |
 | `saisie.cpp` | Lecture de ce que tape le joueur, mis en minuscules et sans accents |
+| `sauvegarde.cpp` | Commandes `sauvegarder` et `charger` |
+| `systeme.cpp` | Ce qui dépend du système (Windows, Linux, Mac) : couleur du texte, accents |
 | `global.cpp` / `global.h` | État de la partie et fonctions pour manipuler l'inventaire |
 | `main.cpp` | Accueil, boucle de lecture des commandes, écran de fin |
 
@@ -71,13 +86,19 @@ static const Sortie sorties_couloir_etage3[] = {
 
 Une direction absente du tableau affiche le message `ailleurs` de la salle (« Il n'y a pas de porte dans cette direction. »). Une salle au comportement particulier (un garde qui bloque le passage, l'ascenseur...) ajoute une fonction `aller`, essayée avant le tableau.
 
-Pour écrire le niveau 3 : créer `niveau3.h` et `niveau3.cpp` sur le modèle des deux autres, les brancher dans `salle_actuelle()` (`commandes.cpp`), puis remplacer la fin provisoire du jeu dans `decollage()` (`niveau2.cpp`).
+Chaque niveau liste aussi ses variables d'état (portes ouvertes, énigmes résolues...) dans un tableau `variables`, pour la sauvegarde. Une nouvelle variable doit y être ajoutée, sinon elle ne sera pas enregistrée.
+
+Pour écrire le niveau 3 :
+
+1. Créer `niveau3.h` et `niveau3.cpp` sur le modèle des deux autres.
+2. Les brancher dans `salle_actuelle()` (`commandes.cpp`), puis dans `groupes()` et `salle_existe()` (`sauvegarde.cpp`).
+3. Remplacer la fin provisoire du jeu dans `decollage()` (`niveau2.cpp`).
 
 ## Tests
 
 ⚠️ **Attention, spoilers !** Le dossier `tests/` contient la solution complète du jeu.
 
-Après avoir compilé, `powershell -File tests\tester.ps1` rejoue automatiquement les parties de `tests/` et vérifie qu'elles se terminent par la victoire. Pratique pour vérifier qu'une modification n'a pas rendu le jeu impossible à finir.
+Après avoir compilé, `powershell -File tests\tester.ps1` (ou `pwsh tests/tester.ps1` sous Linux et Mac) rejoue automatiquement les parties de `tests/` et vérifie qu'elles se terminent par la victoire. Pratique pour vérifier qu'une modification n'a pas rendu le jeu impossible à finir.
 
 ## Crédits
 

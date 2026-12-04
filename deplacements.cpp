@@ -117,23 +117,23 @@ void deplacements(const std::string& commande)
 					if (possede("gant") && porte1_ouverte && porte2_ouverte)
 					{
 						std::cout << "Vous retournez vers la galerie des irisations quand soudain, vous entendez des coups réguliers provenant de l'intérieur du placard.\n";
-						std::cout << "Vous vous empressez de l'ouvrir et vous découvrez le garde du corps de Roryn au milieu de tasses de thé brisées. Vous vous empressez de le libérer de la corde et du baillon dont il est prisonnier.\n";
+						std::cout << "Vous vous empressez de l'ouvrir et vous découvrez le garde du corps de Roryn au milieu de tasses de thé brisées. Vous vous empressez de le libérer de la corde et du bâillon dont il est prisonnier.\n";
 						std::cout << "- Commandant Lance Meredith des Uniformes rouges ! Son Altesse royale a été enlevée !\n";
-						std::cout << "- Enlevée ? Mais c'est terrible ! Mes pires craintes se confirment ! Mais comment se fait-il ? Je croyais que vous la surveilliiez !\n";
-						std::cout << "- Un homme mysterieux vêtu de noir avec un écusson en forme de dinosaure rouge sur la poitrine s'est présenté devant la porte des\nappartements de son Altesse royale à 21h32. ";
-						std::cout << "Je lui ai demandé ce qu'il faisait ici, mais pour toute réponse, il m'a lancé un\nrayon bleu paralysant, pris mon apparence, ligoté, bailloné et enfermé dans cette commode. ";
+						std::cout << "- Enlevée ? Mais c'est terrible ! Mes pires craintes se confirment ! Mais comment se fait-il ? Je croyais que vous la surveilliez !\n";
+						std::cout << "- Un homme mystérieux vêtu de noir avec un écusson en forme de dinosaure rouge sur la poitrine s'est présenté devant la porte des\nappartements de son Altesse royale à 21h32. ";
+						std::cout << "Je lui ai demandé ce qu'il faisait ici, mais pour toute réponse, il m'a lancé un\nrayon bleu paralysant, pris mon apparence, ligoté, bâillonné et enfermé dans cette commode. ";
 						std::cout << "J'entendais son Altesse royale crier mais n'ai rien pu faire pour la secourir.\n";
 						std::cout << "- Le scélérat ! Où sont-ils ?\n";
 						std::cout << "- Je n'en sais rien. Mais je vous en supplie, sauvez-la !\n";
 						std::cout << "- C'est bien ce que j'ai l'intention de faire !\n";
 						std::cout << "Déterminé, vous sortez du palais en courant. Comme vous n'arrivez pas à repérer le Professeur Callahan et vos deux fidèles officiers dans la foule, vous contactez Sugar avec votre communicateur.\n";
 						std::cout << "- Lieutenant Commandeur van Houten, ici le Commandant Meredith. Est-ce que le Lieutenant Detmer et Callahan sont avec vous ?\n";
-						std::cout << "- Oui, nous sommes encore au buffet... Ces petits fours et ces pommes caramélisées sont un régal !... Que ce passe-t-il, Commandant ? Vous semblez très inquiet...\n";
-						std::cout << "- Est-ce que vous n'auriez pas hasard pas croisé la Princesse Roryn et son garde du corps ?\n";
+						std::cout << "- Oui, nous sommes encore au buffet... Ces petits fours et ces pommes caramélisées sont un régal !... Que se passe-t-il, Commandant ? Vous semblez très inquiet...\n";
+						std::cout << "- Est-ce que vous n'auriez pas, par hasard, croisé la Princesse Roryn et son garde du corps ?\n";
 						std::cout << "- Je les ai brièvement aperçus de loin. Ils se dirigeaient vers le fond des jardins, mais Roryn n'avait pas l'air d'aller bien.\n";
 						std::cout << "- Lieutenant, rendez-vous immédiatement au spatioport avec Monsieur Detmer et Monsieur Callahan. Je vous retrouverai là-bas. Surtout,\nsoyez discrets.\n";
 						std::cout << "- À vos ordres, Commandant. Mais puis-je savoir pourquoi ?\n";
-						std::cout << "- Roryn a été enlevée ! Nous devons la célivrer avant que tout le monde ne soit au courant !\n";
+						std::cout << "- Roryn a été enlevée ! Nous devons la délivrer avant que tout le monde ne soit au courant !\n";
 
 						niveau = 2;
 						num_salle = 0;
@@ -450,7 +450,7 @@ void deplacements(const std::string& commande)
 				}
 				else if (commande == "est")
 				{
-					std::cout << "Vous prenez la porte est...";
+					std::cout << "Vous prenez la porte est...\n";
 					changer_salle(14);
 				}
 				else std::cout << "Il n'y a pas de porte dans cette direction.\n";

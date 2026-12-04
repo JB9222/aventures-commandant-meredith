@@ -78,7 +78,7 @@ void utiliser(const std::string& nom)
     }
     else if (nom == "clé" && niveau == 1 && num_salle == 1)
     {
-        std::cout << "Vous déverouillez la porte sud.\n";
+        std::cout << "Vous déverrouillez la porte sud.\n";
         inventaire.erase(position);
         acces_cuisines = true;
     }
@@ -105,25 +105,25 @@ void utiliser(const std::string& nom)
     }
     else if (nom == "clé1" && niveau == 2 && num_salle == 18)
     {
-        std::cout << "Vous incérez la clé magnétique dans une fente située à côté de la porte.\n";
+        std::cout << "Vous insérez la clé magnétique dans une fente située à côté de la porte.\n";
         inventaire.erase(position);
         acces_salle19 = true;
     }
     else if (nom == "clé2" && niveau == 2 && num_salle == 2)
     {
-        std::cout << "Vous incérez la clé magnétique dans une fente située à côté de la porte.\n";
+        std::cout << "Vous insérez la clé magnétique dans une fente située à côté de la porte.\n";
         inventaire.erase(position);
         acces_salle3 = true;
     }
     else if (nom == "clé3" && niveau == 2 && num_salle == 3)
     {
-        std::cout << "Vous incérez la clé magnétique dans une fente située à côté de la porte nord.\n";
+        std::cout << "Vous insérez la clé magnétique dans une fente située à côté de la porte nord.\n";
         inventaire.erase(position);
         acces_salle4 = true;
     }
     else if (nom == "clé4" && niveau == 2 && num_salle == 13)
     {
-        std::cout << "Vous incérez la clé magnétique dans une fente située près de la porte de la salle d'eau des femmes.\n";
+        std::cout << "Vous insérez la clé magnétique dans une fente située près de la porte de la salle d'eau des femmes.\n";
         inventaire.erase(position);
         acces_femmes = true;
     }
@@ -131,7 +131,7 @@ void utiliser(const std::string& nom)
     {
         if (deja_pris("couvercle"))
         {
-            std::cout << "Vous retirez délicatement le tube abîmé du compartiment et insérez le tube neuf jusqu'à ce que vous entendez un 'clic'.\n";
+            std::cout << "Vous retirez délicatement le tube abîmé du compartiment et insérez le tube neuf jusqu'à ce que vous entendiez un 'clic'.\n";
             std::cout << "Vous jetez le tube abîmé dans une caisse prévue à cet effet.\n";
             std::cout << "Il faut maintenant nettoyer le compartiment pour enlever toutes les poussières susceptibles d'endommager les autres tubes.\n";
             inventaire.erase(position);
@@ -153,8 +153,8 @@ void utiliser(const std::string& nom)
         inventaire.erase(position);
         verifier_potion();
     }
-    else if (nom == "note1") std::cout << "'alphabetatango'";
-    else if (nom == "note2") std::cout << "'noiamyourfather'";
+    else if (nom == "note1") std::cout << "'alphabetatango'\n";
+    else if (nom == "note2") std::cout << "'noiamyourfather'\n";
     else if (nom == "carte" && moteur_repare && niveau == 2 && num_salle == 0)
     {
         std::cout << "Vous donnez la carte au Lieutenant Brody Detmer.\n";

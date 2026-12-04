@@ -139,7 +139,7 @@ void prendre()
 				break;
 
 			case 15:
-				if (deja_pris("pain")) std::cout << "La nourriture qui traîne est immengeable.\n";
+				if (deja_pris("pain")) std::cout << "La nourriture qui traîne est immangeable.\n";
 				else
 				{
 					std::cout << "Vous trouvez un quignon de pain.\n";
@@ -167,7 +167,7 @@ void prendre()
 					if (!possede("dossiers"))
 					{
 						std::cout << "Dans le coffre-fort se trouvent divers médicaments pouvant provoquer de fortes dépendances, ainsi que les dossiers médicaux de tous les passagers du Spacerunner.\n";
-						std::cout << "Vos prenez les dossiers médicaux des officiers et laissez le reste.\n";
+						std::cout << "Vous prenez les dossiers médicaux des officiers et laissez le reste.\n";
 						inventaire.push_back("dossiers");
 					}
 					else std::cout << "Il ne vaut mieux pas trop toucher aux affaires du Professeur. Il risque de s'en apercevoir.\n";
@@ -214,7 +214,7 @@ void prendre()
 				}
 				else
 				{
-					std::cout << "Vous essayez de prendre l'objet que garde jalousement Félicie, mais elle fait le gros-dot et se montre menaçante.\n";
+					std::cout << "Vous essayez de prendre l'objet que garde jalousement Félicie, mais elle fait le gros dos et se montre menaçante.\n";
 					std::cout << "Vous n'insistez pas.\n";
 				}
 				break;
@@ -227,7 +227,7 @@ void prendre()
 					{
 						std::cout << "Vous retirez le couvercle sans effort.\n";
 						std::cout << "Vous constatez qu'un des dix tubes d'antimatière dans le compartiment est endommagé.\n";
-						std::cout << "Heureusment, les dégâts ne sont pas importants et il n'y a donc pas de danger, mais le moteur supralumique ne fonctionnera pas tant\nque le tube ne sera pas remplacé.\n";
+						std::cout << "Heureusement, les dégâts ne sont pas importants et il n'y a donc pas de danger, mais le moteur supralumique ne fonctionnera pas tant\nque le tube ne sera pas remplacé.\n";
 						std::cout << "Les dégâts ne sont pas dus à l'usure et vous privilégiez la piste du sabotage.\n";
 						ramasser("couvercle");
 					}

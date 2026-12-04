@@ -7,11 +7,11 @@
 void moteur()
 {
 	std::cout << "Vous annoncez à votre équipage que vous avez réparé le moteur.\n";
-	std::cout << "- Nous pouvons donc décoller ? demande Callahan Jr..\n";
+	std::cout << "- Nous pouvons donc décoller ? demande Callahan Jr.\n";
 	std::cout << "- Nous décollons maintenant, Professeur. Lieutenant Detmer, enclenchez la procédure de décollage. Attachez tous vos ceintures.\n";
 	std::cout << "- Attendez ! s'écrient vos deux officiers.\n";
 	std::cout << "- J'ai besoin de la carte holographique pour me repérer dans l'espace. C'est difficile quand Amelia n'est pas là... dit le Lieutenant Detmer\n";
-	std::cout << "- Je suis à cours de potion de Mère-Nature, Commandant ! Il me faut de nouvelles réserves. On ne sait jamais !\n";
+	std::cout << "- Je suis à court de potion de Mère-Nature, Commandant ! Il me faut de nouvelles réserves. On ne sait jamais !\n";
 	std::cout << "- Je peux aller chercher la carte tout de suite, mais je ne connais pas tous les ingrédients de la potion...\n";
 	std::cout << "Le Professeur Callahan vous fait signe de venir le voir.\n";
 	remonte_passerelle = true;
@@ -50,7 +50,7 @@ void parler_passerelle()
 					std::cout << "- Lieutenant Commandeur, j'aimerais que vous me donniez la clé des douches des femmes.\n";
 					std::cout << "- Puis-je savoir pourquoi, Commandant ? répond Sugar avec un regard soupçonneux\n";
 					std::cout << "- Je cherche quelque chose et quand je ne sais pas où c'est, je commence toujours par les endroits les plus incongrus.\n";
-					std::cout << "- Très bien, voici la clé. Mais rendez-la moi dès que vous en aurez plus besoin.\n";
+					std::cout << "- Très bien, voici la clé. Mais rendez-la moi dès que vous n'en aurez plus besoin.\n";
 					std::cout << "Vous recevez la clé '4' !\n";
 					objets_pris.push_back("clé4");
 					inventaire.push_back("clé4");
@@ -76,7 +76,7 @@ void parler_passerelle()
 			std::cout << "- Spacerunner à Tour de contrôle Alpha. Nous demandons l'autorisation de décoller.\n";
 			std::cout << "- Ici Tour de contrôle Alpha. Qui est à l'appareil ?\n";
 			std::cout << "- Ici le Commandant Lance Meredith du Spacerunner. Numéro d'immatriculation : OPU-TNG-2187.\n";
-			std::cout << "- Laissez-moi vérifier... Le numéro est valide, Commandant Meredith. Vous pouvez décollez. Mais pour des raisons de sécurité, vous devez fournir un motif de départ.\n";
+			std::cout << "- Laissez-moi vérifier... Le numéro est valide, Commandant Meredith. Vous pouvez décoller. Mais pour des raisons de sécurité, vous devez fournir un motif de départ.\n";
 			std::cout << "- La Princesse a été enlevée ! Mais je vous en supplie, n'en parlez à personne ! Il ne faut surtout pas que les convives paniquent !\n";
 			std::cout << "- Oh Ciel ! Comment est-ce possible ?\n";
 			std::cout << "- Quelqu'un s'est introduit dans le palais et a neutralisé son garde du corps.\n";
@@ -120,7 +120,7 @@ void parler_passerelle()
 				if (possede("liste"))
 				{
 					std::cout << "- Je vous ai déjà donné la liste des ingrédients, Commandant.\n";
-					std::cout << "- Oui, Professeur. Mais je ne me souviens plus ce que je dois faire une fois que je les aurais trouvés.\n";
+					std::cout << "- Oui, Professeur. Mais je ne me souviens plus ce que je dois faire une fois que je les aurai trouvés.\n";
 					std::cout << "- Réchauffez-les dans un récipient.\n";
 					std::cout << "- Merci, Professeur.\n";
 				}
@@ -137,7 +137,7 @@ void parler_passerelle()
 			}
 			else moteur();
 		}
-		else std::cout << "- Je crains que je ne puisse pas vous aider, Commandant. L'ingénieurie n'est pas mon domaine de compétence.\n";
+		else std::cout << "- Je crains que je ne puisse pas vous aider, Commandant. L'ingénierie n'est pas mon domaine de compétence.\n";
 	}
 	else std::cout << "Il n'y a pas de '" << personne << "' ici !\n";
 }
@@ -192,7 +192,7 @@ void parler()
 					std::cout << "- Mes amis du Spacerunner sont dans les jardins. Veux-tu aller les voir ? Sugar a hâte de faire ta connaissance.\n";
 					std::cout << "- Oui, Lance ! Mais j'ai bêtement oublié un de mes gants dans la salle du trône. Peux-tu aller le chercher le temps que je rectifie\nmon maquillage ?\n";
 					std::cout << "- D'accord, ma chère.\n";
-					std::cout << "- La salle du trone est gardée par un androïde. Il ne te connaît pas encore car il nous a été livré avant-hier, mais il ne devrait\npas te poser de problèmes du moment que tu peux lui prouver ton ";
+					std::cout << "- La salle du trône est gardée par un androïde. Il ne te connaît pas encore car il nous a été livré avant-hier, mais il ne devrait\npas te poser de problèmes du moment que tu peux lui prouver ton ";
 					std::cout << "identité. Tu n'auras alors qu'à lui dire que tu as ma\npermission et il te laissera passer.\n";
 					std::cout << "- J'y vais, ma chère.\n";
 					std::cout << "- Reviens vite, Lance !\n";
@@ -207,7 +207,7 @@ void parler()
 						std::cout << "Roryn se lève :\n";
 						std::cout << "- As-tu trouvé mon gant ?\n";
 						std::cout << "- Non, ma chère, pas encore.\n";
-						std::cout << "- Fait vite, s'il te plaît !\n";
+						std::cout << "- Fais vite, s'il te plaît !\n";
 					}
 				}
 				break;
@@ -231,7 +231,7 @@ void parler()
 				break;
 
 			case 1:
-				std::cout << "Il n'y a personne dans la cabine d'ascenceur !\n";
+				std::cout << "Il n'y a personne dans la cabine d'ascenseur !\n";
 				break;
 
 			case 12:

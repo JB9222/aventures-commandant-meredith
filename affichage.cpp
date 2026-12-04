@@ -7,16 +7,17 @@
 void afficher_aide()
 {
 	// Texte qui s'affiche quand on utilise la commande 'aide'
-	std::cout << "Liste des commandes :\n";
-	std::cout << "- Pour se déplacer, utiliser les commandes 'nord', 'sud', 'est', 'ouest'\n";
-	std::cout << "- 'aide' : affiche la liste des commandes possibles\n";
-	std::cout << "- 'examiner' (suivi du nom de l'objet) : affiche la description d'un objet de l'inventaire\n";
-	std::cout << "- 'inventaire' : affiche le contenu de l'inventaire\n";
-	std::cout << "- 'parler' : parler à une personne présente dans la salle\n";
-	std::cout << "- 'prendre' : ajouter à l'inventaire un objet présent dans la salle\n";
-	std::cout << "- 'quitter' : quitter le jeu (attention, il n'y a pas de sauvegarde !)\n";
-	std::cout << "- 'regarder' : affiche une description de la pièce\n";
-	std::cout << "- 'utiliser' (suivi du nom de l'objet) : utiliser un objet de l'inventaire. L'objet disparaît ensuite de l'inventaire\n";
+	std::cout <<
+		"Liste des commandes :\n"
+		"- Pour se déplacer, utiliser les commandes 'nord', 'sud', 'est', 'ouest'\n"
+		"- 'aide' : affiche la liste des commandes possibles\n"
+		"- 'examiner' (suivi du nom de l'objet) : affiche la description d'un objet de l'inventaire\n"
+		"- 'inventaire' : affiche le contenu de l'inventaire\n"
+		"- 'parler' : parler à une personne présente dans la salle\n"
+		"- 'prendre' : ajouter à l'inventaire un objet présent dans la salle\n"
+		"- 'quitter' : quitter le jeu (attention, il n'y a pas de sauvegarde !)\n"
+		"- 'regarder' : affiche une description de la pièce\n"
+		"- 'utiliser' (suivi du nom de l'objet) : utiliser un objet de l'inventaire. L'objet disparaît ensuite de l'inventaire\n";
 }
 
 // La description de chaque objet, pour la commande 'examiner'
@@ -62,58 +63,61 @@ void afficher_examiner(const std::string& nom)
 void afficher_intro()
 {
 	// Texte qui s'affiche si on demande à lire l'introduction
-	std::cout << "L'action se passe dans le futur, en l'an 100 000 apr. J.-C.\n\n";
-	std::cout << "Les hommes ont conquis la Voie Lactée grâce à l'invention du moteur à vitesse supralumique.\n";
-	std::cout << "Ils ne trouvèrent pas de civilisations extraterrestres, mais ils fondèrent des colonies sur des exoplanètes terraformées\npartout dans la galaxie.\n";
-	std::cout << "La majorité des planètes habitées, dont la Terre, sont membres de l'Organisation des Planètes Unies (OPU), qui est chargée de\nmaintenir la paix dans la Voie Lactée.\n";
-	std::cout << "Les soldats de sa branche armée s'appellent les 'Uniformes rouges' et ils sont entièrement dévoués à sa cause.\n";
-	std::cout << "Vous incarnez Lance Meredith, un commandant Uniforme rouge à la tête de son propre vaisseau spatial, le 'Spacerunner'.\n";
-	std::cout << "Vous et vos amis (les deux officiers Sugar van Houten et Brody Detmer, ainsi que le professeur Corbin Callahan Jr.), membres de\nvotre équipage, profitez d'une permission pour fêter le Nouvel An dans le système stellaire\nIota Mira.\n";
-	std::cout << "Votre voyage interstellaire s'est déroulé sans encombre. Le Spacerunner est à présent amarré au spatioport de la planète-capitale,\nIota Mira I.\n";
-	std::cout << "Il est 22h00 (heure locale) quand un serviteur du palais royal annonce votre venue. Dans les jardins, la fête a déjà commencé et tous\nles nobles d'Iota Mira sont présents.\n";
-	std::cout << "Vos amis se précipitent vers le buffet, mais vous décidez de ne pas les suivre.\n";
-	std::cout << "Vous êtes impatient de retrouver le Roi Tresin, mais surtout sa fille, la belle Princesse Roryn, votre bien-aimée.\n";
-	std::cout << "Vous vous êtes fiancés il y a peu, avec la bénédiction de son père.\n";
-	std::cout << "Vous vous faites du souci pour elle.\n";
-	std::cout << "En effet, au cours des deux derniers mois, douze princesses ont disparu aux quatre coins de la Voie Lactée et vous ne participerez\npas aux festivités sans être assuré de sa sécurité.\n";
-	std::cout << "Vous décidez de partir à sa recherche.\n\n";
+	std::cout <<
+		"L'action se passe dans le futur, en l'an 100 000 apr. J.-C.\n\n"
+		"Les hommes ont conquis la Voie Lactée grâce à l'invention du moteur à vitesse supralumique.\n"
+		"Ils ne trouvèrent pas de civilisations extraterrestres, mais ils fondèrent des colonies sur des exoplanètes terraformées\npartout dans la galaxie.\n"
+		"La majorité des planètes habitées, dont la Terre, sont membres de l'Organisation des Planètes Unies (OPU), qui est chargée de\nmaintenir la paix dans la Voie Lactée.\n"
+		"Les soldats de sa branche armée s'appellent les 'Uniformes rouges' et ils sont entièrement dévoués à sa cause.\n"
+		"Vous incarnez Lance Meredith, un commandant Uniforme rouge à la tête de son propre vaisseau spatial, le 'Spacerunner'.\n"
+		"Vous et vos amis (les deux officiers Sugar van Houten et Brody Detmer, ainsi que le professeur Corbin Callahan Jr.), membres de\nvotre équipage, profitez d'une permission pour fêter le Nouvel An dans le système stellaire\nIota Mira.\n"
+		"Votre voyage interstellaire s'est déroulé sans encombre. Le Spacerunner est à présent amarré au spatioport de la planète-capitale,\nIota Mira I.\n"
+		"Il est 22h00 (heure locale) quand un serviteur du palais royal annonce votre venue. Dans les jardins, la fête a déjà commencé et tous\nles nobles d'Iota Mira sont présents.\n"
+		"Vos amis se précipitent vers le buffet, mais vous décidez de ne pas les suivre.\n"
+		"Vous êtes impatient de retrouver le Roi Tresin, mais surtout sa fille, la belle Princesse Roryn, votre bien-aimée.\n"
+		"Vous vous êtes fiancés il y a peu, avec la bénédiction de son père.\n"
+		"Vous vous faites du souci pour elle.\n"
+		"En effet, au cours des deux derniers mois, douze princesses ont disparu aux quatre coins de la Voie Lactée et vous ne participerez\npas aux festivités sans être assuré de sa sécurité.\n"
+		"Vous décidez de partir à sa recherche.\n\n";
 }
 
 void afficher_intro_niveau2()
 {
 	// Texte qui s'affiche au commencement du niveau 2.
-	std::cout << "\nFélicitations ! Vous venez de terminer le niveau 1 !\n";
-	std::cout << "Vous commencez maintenant le niveau 2.\n\n";
-	std::cout << "Vous montez à bord du Spacerunner, un immense vaisseau spatial terrien de six étages.\n";
-	std::cout << "En tant que Commandant du Spacerunner, vous dirigez en temps normal une armée entière d'Uniformes rouges, dont les grades vont du\nsimple Soldat au Lieutenant Commandeur.\n";
-	std::cout << "En cette période de permission, seules quatre personnes sont restées à bord : vous, votre Numéro Deux (le Lieutenant Commandeur\nvan Houten), le pilote (le Lieutenant Detmer) ";
-	std::cout << "et un civil, le Professeur Callahan, qui est le médecin de l'équipage.\n";
-	std::cout << "Vous prenez l'ascenseur et vous vous rendez tous ensemble au dernier étage : la passerelle.\n";
-	std::cout << "Callahan s'assoit sur un siège passager, tandis que Detmer s'installe au poste de pilotage.\n";
-	std::cout << "D'ordinaire, Van Houten est chargée d'ordonner la mise à feu des missiles à protons, de transmettre vos ordres aux Uniformes rouges\nqui ne sont pas sur la passerelle ";
-	std::cout << "et de vous renseigner sur l'environnement spatial.\n";
-	std::cout << "Exceptionnellement, elle s'occupe également des machines du vaisseau.\n";
-	std::cout << "- Van Houten, lancez une analyse moléculaire de l'espace environnant.\n";
-	std::cout << "- Commandant, il y a des résidus d'antimatière consécutifs à un voyage supralumique aux coordonnées suivantes.\n";
-	std::cout << "Elle vous montre une zone du ciel sur une interface numérique.\n";
-	std::cout << "- Ces résidus sont là depuis une vingtaine de minutes, Commandant.\n";
-	std::cout << "- Ce sont eux ! Ah, le monstre ! Il va me le payer !\n";
-	std::cout << "- Le mouvement des particules montre que le vaisseau s'est dirigé vers le système stellaire Scaroid.\n";
-	std::cout << "- Très bien, Lieutenant. Verrouillez la porte d'accès. Tout le monde, attachez vos ceintures. Lieutenant Detmer, enclenchez la phase de décollage.\n";
-	std::cout << "Mais votre Lieutenant Commandeur s'écrie :\n";
-	std::cout << "- Attendez, Commandant ! Il y a un problème !\n\n";
-	std::cout << "Que se passe-t-il ?\n\n";
+	std::cout <<
+		"\nFélicitations ! Vous venez de terminer le niveau 1 !\n"
+		"Vous commencez maintenant le niveau 2.\n\n"
+		"Vous montez à bord du Spacerunner, un immense vaisseau spatial terrien de six étages.\n"
+		"En tant que Commandant du Spacerunner, vous dirigez en temps normal une armée entière d'Uniformes rouges, dont les grades vont du\nsimple Soldat au Lieutenant Commandeur.\n"
+		"En cette période de permission, seules quatre personnes sont restées à bord : vous, votre Numéro Deux (le Lieutenant Commandeur\nvan Houten), le pilote (le Lieutenant Detmer) "
+		"et un civil, le Professeur Callahan, qui est le médecin de l'équipage.\n"
+		"Vous prenez l'ascenseur et vous vous rendez tous ensemble au dernier étage : la passerelle.\n"
+		"Callahan s'assoit sur un siège passager, tandis que Detmer s'installe au poste de pilotage.\n"
+		"D'ordinaire, Van Houten est chargée d'ordonner la mise à feu des missiles à protons, de transmettre vos ordres aux Uniformes rouges\nqui ne sont pas sur la passerelle "
+		"et de vous renseigner sur l'environnement spatial.\n"
+		"Exceptionnellement, elle s'occupe également des machines du vaisseau.\n"
+		"- Van Houten, lancez une analyse moléculaire de l'espace environnant.\n"
+		"- Commandant, il y a des résidus d'antimatière consécutifs à un voyage supralumique aux coordonnées suivantes.\n"
+		"Elle vous montre une zone du ciel sur une interface numérique.\n"
+		"- Ces résidus sont là depuis une vingtaine de minutes, Commandant.\n"
+		"- Ce sont eux ! Ah, le monstre ! Il va me le payer !\n"
+		"- Le mouvement des particules montre que le vaisseau s'est dirigé vers le système stellaire Scaroid.\n"
+		"- Très bien, Lieutenant. Verrouillez la porte d'accès. Tout le monde, attachez vos ceintures. Lieutenant Detmer, enclenchez la phase de décollage.\n"
+		"Mais votre Lieutenant Commandeur s'écrie :\n"
+		"- Attendez, Commandant ! Il y a un problème !\n\n"
+		"Que se passe-t-il ?\n\n";
 }
 
 void afficher_intro_niveau3()
 {
-	std::cout << "Pour que les vingt minutes de trajet passent plus vite, Detmer a mis un disque d'un groupe de rock archaïque : les Beatles. Vous écoutez la chanson 'All You Need is Love' mais elle ne parvient pas à vous remonter le moral...\n";
-	std::cout << "Sur votre tableau de bord, vous visualisez le temps de trajet restant avant votre arrivée dans le système de Scaroid.\n";
-	std::cout << "Vous vous sentez de plus en plus nerveux. Vous serrez entre vos doigts votre pistolet laser.\n";
-	std::cout << "- Voulez-vous un sédatif, Commandant ? demande Callahan\n";
-	std::cout << "- Non merci Professeur, vous répondez. Je dois rester alerte.\n";
-	std::cout << "- Je comprends.\n";
-	std::cout << "Bien que le trajet soit court, il semble, dans votre angoisse, durer une éternité.\n";
+	std::cout <<
+		"Pour que les vingt minutes de trajet passent plus vite, Detmer a mis un disque d'un groupe de rock archaïque : les Beatles. Vous écoutez la chanson 'All You Need is Love' mais elle ne parvient pas à vous remonter le moral...\n"
+		"Sur votre tableau de bord, vous visualisez le temps de trajet restant avant votre arrivée dans le système de Scaroid.\n"
+		"Vous vous sentez de plus en plus nerveux. Vous serrez entre vos doigts votre pistolet laser.\n"
+		"- Voulez-vous un sédatif, Commandant ? demande Callahan\n"
+		"- Non merci Professeur, vous répondez. Je dois rester alerte.\n"
+		"- Je comprends.\n"
+		"Bien que le trajet soit court, il semble, dans votre angoisse, durer une éternité.\n";
 	// todo
 }
 

@@ -56,13 +56,14 @@ static bool utiliser_partout(const std::string& nom)
 	else if (nom == "liste") std::cout << "'Au milieu de la Mer, vivait un Kraken près d'une île Arboricole, avec du sable pareil à du Sucre...'\n";
 	else if (nom == "dossiers")
 	{
-		std::cout << "Quel dossier voulez-vous consulter ? [1/2/3/4/5/6]\n";
-		std::cout << "1. Commandant Lance Meredith\n";
-		std::cout << "2. Lieutenant Commandeur Sugar van Houten\n";
-		std::cout << "3. Lieutenant Benjamin Wong\n";
-		std::cout << "4. Lieutenant Brody Detmer\n";
-		std::cout << "5. Lieutenant Amelia D. Brett\n";
-		std::cout << "6. Lieutenant Edgar Lawrence\n";
+		std::cout <<
+			"Quel dossier voulez-vous consulter ? [1/2/3/4/5/6]\n"
+			"1. Commandant Lance Meredith\n"
+			"2. Lieutenant Commandeur Sugar van Houten\n"
+			"3. Lieutenant Benjamin Wong\n"
+			"4. Lieutenant Brody Detmer\n"
+			"5. Lieutenant Amelia D. Brett\n"
+			"6. Lieutenant Edgar Lawrence\n";
 		std::string dossier;
 		std::getline(std::cin, dossier);
 		afficher_dossier(dossier);

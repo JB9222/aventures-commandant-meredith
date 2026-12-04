@@ -42,10 +42,11 @@ int main()
 	setlocale(LC_ALL, ".UTF8"); // Permet à la console d'afficher des caractères avec des accents
 
 	// Message qui s'affiche au lancement du programme
-	std::cout << "Bienvenue dans le jeu textuel 'Les Aventures du Commandant Meredith et de la Princesse d'Iota Mira'.\n";
-	std::cout << "Ce jeu a été programmé et scénarisé par Jo.\n";
-	std::cout << "Message du programmeur :\n'Ceci est le premier jeu que j'ai achevé. N'hésitez pas à me signaler les moindres bugs ou fautes d'orthographe ! Je prévois ensuite un projet beaucoup plus ambitieux...'\n\n";
-	std::cout << "Attention : la console n'accepte que les commandes en minuscules et sans accents !\n\n";
+	std::cout <<
+		"Bienvenue dans le jeu textuel 'Les Aventures du Commandant Meredith et de la Princesse d'Iota Mira'.\n"
+		"Ce jeu a été programmé et scénarisé par Jo.\n"
+		"Message du programmeur :\n'Ceci est le premier jeu que j'ai achevé. N'hésitez pas à me signaler les moindres bugs ou fautes d'orthographe ! Je prévois ensuite un projet beaucoup plus ambitieux...'\n\n"
+		"Attention : la console n'accepte que les commandes en minuscules et sans accents !\n\n";
 
 	std::cout << "Voulez-vous lire l'introduction ? [oui/non]\n";
 	std::string reponse;
@@ -62,15 +63,16 @@ int main()
 
 	if (jeu_fini)
 	{
-		std::cout << "\nFélicitations ! Vous avez gagné !\n";
-		std::cout << "Merci beaucoup d'avoir joué !\n\n";
-		std::cout << "Crédits :\n";
-		std::cout << "- Scénario : Jo\n";
-		std::cout << "- Programmation : Jo\n";
-		std::cout << "- Testeurs : Papa et A.\n";
-		std::cout << "- Logiciels utilisés : Microsoft Visual Studio 2022 et Visual Studio Code\n";
-		std::cout << "À bientôt pour un nouveau jeu !\n\n";
-		std::cout << "[Appuyez sur n'importe quelle touche du clavier pour quitter le jeu.]\n";
+		std::cout <<
+			"\nFélicitations ! Vous avez gagné !\n"
+			"Merci beaucoup d'avoir joué !\n\n"
+			"Crédits :\n"
+			"- Scénario : Jo\n"
+			"- Programmation : Jo\n"
+			"- Testeurs : Papa et A.\n"
+			"- Logiciels utilisés : Microsoft Visual Studio 2022 et Visual Studio Code\n"
+			"À bientôt pour un nouveau jeu !\n\n"
+			"[Appuyez sur n'importe quelle touche du clavier pour quitter le jeu.]\n";
 		std::cin.get();
 	}
 	return 0;

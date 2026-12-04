@@ -43,6 +43,47 @@ void utiliser_default()
 	std::cout << "Vous ne pouvez pas utiliser cet objet ici.\n";
 }
 
+bool prendre_une_fois(const std::string& objet, const char* message, const char* message_deja_pris)
+{
+	if (deja_pris(objet))
+	{
+		if (message_deja_pris) std::cout << message_deja_pris;
+		else prendre_default();
+		return false;
+	}
+	std::cout << message;
+	ramasser(objet);
+	return true;
+}
+
+bool ouvrir_avec(const std::string& objet, const std::string& cle, const char* message, bool& acces)
+{
+	if (objet != cle) return false;
+	std::cout << message;
+	retirer(objet);
+	acces = true;
+	return true;
+}
+
+// Le joueur va dans une direction : d'abord les cas particuliers de la salle, puis ses sorties
+static void aller(const Salle& salle, const std::string& direction)
+{
+	if (salle.aller && salle.aller(direction)) return;
+
+	for (const Sortie& sortie : salle.sorties)
+	{
+		if (direction != sortie.direction) continue;
+		if (sortie.acces && !*sortie.acces) std::cout << sortie.message_ferme;
+		else
+		{
+			std::cout << sortie.message;
+			if (sortie.destination != AUCUNE_SALLE) changer_salle(sortie.destination);
+		}
+		return;
+	}
+	if (salle.ailleurs) std::cout << salle.ailleurs;
+}
+
 // Les objets qui s'utilisent n'importe où. Renvoie false si l'objet n'en fait pas partie.
 static bool utiliser_partout(const std::string& nom)
 {
@@ -101,10 +142,7 @@ void commandes(const std::string& commande, const std::string& nom)
 {
 	const Salle& salle = salle_actuelle();
 
-	if (commande == "nord" || commande == "sud" || commande == "est" || commande == "ouest")
-	{
-		if (salle.aller) salle.aller(commande);
-	}
+	if (commande == "nord" || commande == "sud" || commande == "est" || commande == "ouest") aller(salle, commande);
 	else if (commande == "aide") afficher_aide();
 	else if (commande == "examiner") afficher_examiner(nom);
 	else if (commande == "inventaire") afficher_inventaire();

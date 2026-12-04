@@ -33,15 +33,9 @@ static void jardins_decrire()
 		"Un homme vous fait signe.\n";
 }
 
-static void jardins_aller(const std::string& direction)
-{
-	if (direction == "ouest")
-	{
-		std::cout << "Vous pénétrez dans le palais du Roi Tresin...\n\n";
-		changer_salle(SALLE_DE_BAL);
-	}
-	else std::cout << "Vous aurez le temps d'explorer les jardins après !\n";
-}
+static const Sortie sorties_jardins[] = {
+	{ "ouest", "Vous pénétrez dans le palais du Roi Tresin...\n\n", SALLE_DE_BAL },
+};
 
 static void jardins_parler()
 {
@@ -58,7 +52,8 @@ static void jardins_parler()
 
 static const Salle jardins = {
 	.decrire = jardins_decrire,
-	.aller = jardins_aller,
+	.sorties = sorties_jardins,
+	.ailleurs = "Vous aurez le temps d'explorer les jardins après !\n",
 	.parler = jardins_parler,
 };
 
@@ -76,48 +71,32 @@ static void salle_de_bal_decrire()
 	else std::cout << "Un soldat garde stoïquement la porte ouest.\n";
 }
 
-static void salle_de_bal_aller(const std::string& direction)
+static const Sortie sorties_salle_de_bal[] = {
+	{ "nord",  "Vous pénétrez dans la galerie des irisations...\n\n", GALERIE },
+	{ "sud",   "Vous pénétrez dans les cuisines...\n\n", CUISINES, &acces_cuisines },
+	{ "est",   "Vous sortez dans les jardins...\n\n", JARDINS },
+	{ "ouest", "Vous pénétrez dans la salle du trône...\n\n", SALLE_DU_TRONE }, // une fois que le garde laisse passer
+};
+
+// Le garde de la porte ouest arrête le joueur tant qu'il n'a pas prouvé son identité
+static bool salle_de_bal_aller(const std::string& direction)
 {
-	if (direction == "nord")
-	{
-		std::cout << "Vous pénétrez dans la galerie des irisations...\n\n";
-		changer_salle(GALERIE);
-	}
-	else if (direction == "sud")
-	{
-		if (!acces_cuisines) std::cout << "La porte est verrouillée.\n";
-		else
-		{
-			std::cout << "Vous pénétrez dans les cuisines...\n\n";
-			changer_salle(CUISINES);
-		}
-	}
-	else if (direction == "est")
-	{
-		std::cout << "Vous sortez dans les jardins...\n\n";
-		changer_salle(JARDINS);
-	}
-	else if (acces_salle_du_trone)
-	{
-		std::cout << "Vous pénétrez dans la salle du trône...\n\n";
-		changer_salle(SALLE_DU_TRONE);
-	}
-	else
+	if (direction != "ouest" || acces_salle_du_trone) return false;
+
+	std::cout <<
+		"Le garde vous arrête brusquement. Son visage inexpressif et son ton de voix trahissent sa nature d'androïde :\n"
+		"- Personne n'entre dans la salle du trône sans l'autorisation de sa Majesté ou de son Altesse royale sa fille.\n";
+	if (gant_demande)
 	{
 		std::cout <<
-			"Le garde vous arrête brusquement. Son visage inexpressif et son ton de voix trahissent sa nature d'androïde :\n"
-			"- Personne n'entre dans la salle du trône sans l'autorisation de sa Majesté ou de son Altesse royale sa fille.\n";
-		if (gant_demande)
-		{
-			std::cout <<
-				"- C'est la princesse qui m'envoie. Elle a oublié son gant.\n"
-				"- Qui êtes-vous ?\n"
-				"- Je suis son futur époux.\n"
-				"- Mon disque dur cérébral ne contient pas de données sur un éventuel fiancé de son Altesse royale !\n"
-				"Le garde ne vous laissera pas passer tant qu'il n'aura pas de preuves de votre identité. Dommage que vous ayez laissé tous vos\npapiers dans le Spacerunner !\n";
-		}
-		else std::cout << "Vous vous dites qu'il ne vaut mieux pas insister.\n";
+			"- C'est la princesse qui m'envoie. Elle a oublié son gant.\n"
+			"- Qui êtes-vous ?\n"
+			"- Je suis son futur époux.\n"
+			"- Mon disque dur cérébral ne contient pas de données sur un éventuel fiancé de son Altesse royale !\n"
+			"Le garde ne vous laissera pas passer tant qu'il n'aura pas de preuves de votre identité. Dommage que vous ayez laissé tous vos\npapiers dans le Spacerunner !\n";
 	}
+	else std::cout << "Vous vous dites qu'il ne vaut mieux pas insister.\n";
+	return true;
 }
 
 static void salle_de_bal_parler()
@@ -127,42 +106,36 @@ static void salle_de_bal_parler()
 
 static bool salle_de_bal_utiliser(const std::string& objet)
 {
-	if (objet == "clé")
-	{
-		std::cout << "Vous déverrouillez la porte sud.\n";
-		retirer(objet);
-		acces_cuisines = true;
-	}
-	else if (objet == "journal")
+	if (ouvrir_avec(objet, "clé", "Vous déverrouillez la porte sud.\n", acces_cuisines)) return true;
+	if (objet != "journal") return false;
+
+	std::cout <<
+		"Vous montrez le journal au garde :\n"
+		"- Vous êtes donc le fiancé de son Altesse royale ? Et vous vous appelez le Commandant Lance Meredith des Uniformes rouges ?\n"
+		"- Oui, c'est exact. Puis-je accéder à la salle du trône ?\n"
+		"- Laissez-moi le temps d'enregistrer votre identité dans mon disque dur cérébral... Cette opération risque de prendre du temps...\nVoilà, c'est fait.\n"
+		"Avez-vous l'autorisation de sa Majesté ou de son Altesse royale pour pénétrer dans la salle du trône ? \n";
+	if (!gant_demande)
 	{
 		std::cout <<
-			"Vous montrez le journal au garde :\n"
-			"- Vous êtes donc le fiancé de son Altesse royale ? Et vous vous appelez le Commandant Lance Meredith des Uniformes rouges ?\n"
-			"- Oui, c'est exact. Puis-je accéder à la salle du trône ?\n"
-			"- Laissez-moi le temps d'enregistrer votre identité dans mon disque dur cérébral... Cette opération risque de prendre du temps...\nVoilà, c'est fait.\n"
-			"Avez-vous l'autorisation de sa Majesté ou de son Altesse royale pour pénétrer dans la salle du trône ? \n";
-		if (!gant_demande)
-		{
-			std::cout <<
-				"- Non, je ne l'ai pas...\n"
-				"- Je ne peux pas vous laisser passer.\n";
-		}
-		else
-		{
-			std::cout <<
-				"- Oui. Elle a oublié son gant et souhaite que je le récupère.\n"
-				"- Très bien, Commandant Lance Meredith des Uniformes rouges. Vous pouvez circuler.\n"
-				"Vous pouvez désormais entrer dans la salle du trône !\n";
-			retirer(objet);
-			acces_salle_du_trone = true;
-		}
+			"- Non, je ne l'ai pas...\n"
+			"- Je ne peux pas vous laisser passer.\n";
 	}
-	else return false;
+	else
+	{
+		std::cout <<
+			"- Oui. Elle a oublié son gant et souhaite que je le récupère.\n"
+			"- Très bien, Commandant Lance Meredith des Uniformes rouges. Vous pouvez circuler.\n"
+			"Vous pouvez désormais entrer dans la salle du trône !\n";
+		retirer(objet);
+		acces_salle_du_trone = true;
+	}
 	return true;
 }
 
 static const Salle salle_de_bal = {
 	.decrire = salle_de_bal_decrire,
+	.sorties = sorties_salle_de_bal,
 	.aller = salle_de_bal_aller,
 	.parler = salle_de_bal_parler,
 	.utiliser = salle_de_bal_utiliser,
@@ -184,34 +157,30 @@ static void galerie_decrire()
 	else std::cout << "mais le garde du corps de Roryn est absent.\n";
 }
 
-static void galerie_aller(const std::string& direction)
+static const Sortie sorties_galerie[] = {
+	{ "sud",   "Vous pénétrez dans la salle de bal...\n\n", SALLE_DE_BAL },
+	{ "est",   "Vous voulez traverser la baie vitrée ?!\n" },
+	{ "ouest", "Vous pénétrez dans un salon...\n\n", SALON },
+};
+
+// Au nord, le garde du corps de Roryn salue le joueur (tant que Roryn est là)
+static bool galerie_aller(const std::string& direction)
 {
-	if (direction == "nord")
+	if (direction != "nord") return false;
+	if (!possede("gant"))
 	{
-		if (!possede("gant"))
-		{
-			std::cout <<
-				"Le garde androïde vous dit :\n"
-				"- Mon disque dur cérébral vous identifie comme étant le Commandant Lance Meredith des Uniformes rouges et le fiancé de son Altesse\nroyale. Vous pouvez circuler.\n";
-		}
-		std::cout << "Vous pénétrez dans les appartements de la Princesse !\n\n";
-		changer_salle(APPARTEMENTS);
+		std::cout <<
+			"Le garde androïde vous dit :\n"
+			"- Mon disque dur cérébral vous identifie comme étant le Commandant Lance Meredith des Uniformes rouges et le fiancé de son Altesse\nroyale. Vous pouvez circuler.\n";
 	}
-	else if (direction == "sud")
-	{
-		std::cout << "Vous pénétrez dans la salle de bal...\n\n";
-		changer_salle(SALLE_DE_BAL);
-	}
-	else if (direction == "est") std::cout << "Vous voulez traverser la baie vitrée ?!\n";
-	else
-	{
-		std::cout << "Vous pénétrez dans un salon...\n\n";
-		changer_salle(SALON);
-	}
+	std::cout << "Vous pénétrez dans les appartements de la Princesse !\n\n";
+	changer_salle(APPARTEMENTS);
+	return true;
 }
 
 static const Salle galerie = {
 	.decrire = galerie_decrire,
+	.sorties = sorties_galerie,
 	.aller = galerie_aller,
 };
 
@@ -230,24 +199,13 @@ static void salon_decrire()
 	std::cout << "La seule sortie est une porte à l'est qui mène vers la galerie des irisations.\n";
 }
 
-static void salon_aller(const std::string& direction)
-{
-	if (direction == "est")
-	{
-		std::cout << "Vous pénétrez dans la galerie des irisations...\n\n";
-		changer_salle(GALERIE);
-	}
-	else std::cout << "Il n'y a pas de sortie dans cette direction.\n";
-}
+static const Sortie sorties_salon[] = {
+	{ "est", "Vous pénétrez dans la galerie des irisations...\n\n", GALERIE },
+};
 
 static void salon_prendre()
 {
-	if (deja_pris("clé")) prendre_default();
-	else
-	{
-		std::cout << "Vous vous baissez et prenez la clé qui se trouve sous le canapé.\n";
-		ramasser("clé");
-	}
+	prendre_une_fois("clé", "Vous vous baissez et prenez la clé qui se trouve sous le canapé.\n");
 }
 
 static void salon_parler()
@@ -262,7 +220,8 @@ static void salon_parler()
 
 static const Salle salon = {
 	.decrire = salon_decrire,
-	.aller = salon_aller,
+	.sorties = sorties_salon,
+	.ailleurs = "Il n'y a pas de sortie dans cette direction.\n",
 	.prendre = salon_prendre,
 	.parler = salon_parler,
 };
@@ -283,24 +242,13 @@ static void cuisines_decrire()
 		"À l'ouest se trouvent des caisses pleines de provisions, mais vous n'avez pas faim. À l'est se trouve une pile de journaux.\n";
 }
 
-static void cuisines_aller(const std::string& direction)
-{
-	if (direction == "nord")
-	{
-		std::cout << "Vous pénétrez dans la salle de bal...\n\n";
-		changer_salle(SALLE_DE_BAL);
-	}
-	else std::cout << "Il n'y a pas de sortie dans cette direction. Sauf si vous voulez vous faire repérer...\n";
-}
+static const Sortie sorties_cuisines[] = {
+	{ "nord", "Vous pénétrez dans la salle de bal...\n\n", SALLE_DE_BAL },
+};
 
 static void cuisines_prendre()
 {
-	if (deja_pris("journal")) prendre_default();
-	else
-	{
-		std::cout << "Vous prenez le premier journal qui se trouve sur la pile.\n";
-		ramasser("journal");
-	}
+	prendre_une_fois("journal", "Vous prenez le premier journal qui se trouve sur la pile.\n");
 }
 
 static void cuisines_parler()
@@ -310,7 +258,8 @@ static void cuisines_parler()
 
 static const Salle cuisines = {
 	.decrire = cuisines_decrire,
-	.aller = cuisines_aller,
+	.sorties = sorties_cuisines,
+	.ailleurs = "Il n'y a pas de sortie dans cette direction. Sauf si vous voulez vous faire repérer...\n",
 	.prendre = cuisines_prendre,
 	.parler = cuisines_parler,
 };
@@ -370,10 +319,14 @@ static void fin_du_niveau1()
 	afficher_description_salle();
 }
 
-static void appartements_aller(const std::string& direction)
+static const Sortie sorties_appartements[] = {
+	{ "nord", "Il n'y a pas de porte dans cette direction, mais des fenêtres qui donnent sur les jardins. La vue est imprenable...\n" },
+};
+
+static bool appartements_aller(const std::string& direction)
 {
-	if (direction == "nord") std::cout << "Il n'y a pas de porte dans cette direction, mais des fenêtres qui donnent sur les jardins. La vue est imprenable...\n";
-	else if (direction == "sud")
+	if (direction == "nord") return false;
+	if (direction == "sud")
 	{
 		if (possede("gant") && salle_de_bain_fouillee && chambre_fouillee) fin_du_niveau1();
 		else
@@ -412,6 +365,7 @@ static void appartements_aller(const std::string& direction)
 		}
 		else std::cout << "Vous n'avez pas besoin d'utiliser la salle de bain pour le moment.\n";
 	}
+	return true;
 }
 
 static void appartements_parler()
@@ -448,6 +402,7 @@ static void appartements_parler()
 
 static const Salle appartements = {
 	.decrire = appartements_decrire,
+	.sorties = sorties_appartements,
 	.aller = appartements_aller,
 	.parler = appartements_parler,
 };
@@ -467,25 +422,14 @@ static void salle_du_trone_decrire()
 	std::cout << "Une porte au sud mène vers les cuisines. Une autre porte à l'est mène vers la salle de bal.\n";
 }
 
-static void salle_du_trone_aller(const std::string& direction)
-{
-	if (direction == "nord" || direction == "ouest") std::cout << "Il n'y a pas de porte dans cette direction.\n";
-	else if (direction == "sud") std::cout << "Les cuisiniers n'aimeraient pas que vous entriez dans les cuisines. Vous risqueriez de les gêner...\n";
-	else
-	{
-		std::cout << "Vous pénétrez dans la salle de bal...\n\n";
-		changer_salle(SALLE_DE_BAL);
-	}
-}
+static const Sortie sorties_salle_du_trone[] = {
+	{ "sud", "Les cuisiniers n'aimeraient pas que vous entriez dans les cuisines. Vous risqueriez de les gêner...\n" },
+	{ "est", "Vous pénétrez dans la salle de bal...\n\n", SALLE_DE_BAL },
+};
 
 static void salle_du_trone_prendre()
 {
-	if (deja_pris("gant")) prendre_default();
-	else
-	{
-		std::cout << "Vous prenez le gant qui est posé près du trône du Roi Tresin.\n";
-		ramasser("gant");
-	}
+	prendre_une_fois("gant", "Vous prenez le gant qui est posé près du trône du Roi Tresin.\n");
 }
 
 static void salle_du_trone_parler()
@@ -495,7 +439,8 @@ static void salle_du_trone_parler()
 
 static const Salle salle_du_trone = {
 	.decrire = salle_du_trone_decrire,
-	.aller = salle_du_trone_aller,
+	.sorties = sorties_salle_du_trone,
+	.ailleurs = "Il n'y a pas de porte dans cette direction.\n",
 	.prendre = salle_du_trone_prendre,
 	.parler = salle_du_trone_parler,
 };

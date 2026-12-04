@@ -64,17 +64,6 @@ static void verifier_decollage()
 	}
 }
 
-// Les salles en cul-de-sac : une seule sortie, qui ramène à la salle 'retour'
-static void sortie_unique(const std::string& direction, const std::string& sortie, const char* message, int retour, const char* message_erreur)
-{
-	if (direction == sortie)
-	{
-		std::cout << message;
-		changer_salle(retour);
-	}
-	else std::cout << message_erreur;
-}
-
 // ============================================================
 // La passerelle (point de départ, et décollage à la fin du niveau)
 // ============================================================
@@ -89,15 +78,9 @@ static void passerelle_decrire()
 		"Pour quitter la pièce, prenez l'ascenseur au sud.\n";
 }
 
-static void passerelle_aller(const std::string& direction)
-{
-	if (direction == "sud")
-	{
-		std::cout << "Vous pénétrez dans l'ascenseur...\n\n";
-		changer_salle(ASCENSEUR);
-	}
-	else std::cout << "Il n'y a pas de porte dans cette direction. Pour sortir, prenez l'ascenseur au sud.\n";
-}
+static const Sortie sorties_passerelle[] = {
+	{ "sud", "Vous pénétrez dans l'ascenseur...\n\n", ASCENSEUR },
+};
 
 // L'équipage apprend que le moteur est réparé
 static void moteur()
@@ -270,7 +253,8 @@ static bool passerelle_utiliser(const std::string& objet)
 
 static const Salle passerelle = {
 	.decrire = passerelle_decrire,
-	.aller = passerelle_aller,
+	.sorties = sorties_passerelle,
+	.ailleurs = "Il n'y a pas de porte dans cette direction. Pour sortir, prenez l'ascenseur au sud.\n",
 	.parler = passerelle_parler,
 	.utiliser = passerelle_utiliser,
 };
@@ -305,12 +289,12 @@ static void ascenseur_decrire()
 	ascenseur(etage);
 }
 
-static void ascenseur_aller(const std::string& direction)
+static bool ascenseur_aller(const std::string& direction)
 {
 	if (direction != "nord")
 	{
 		std::cout << "La sortie est au nord.\n";
-		return;
+		return true;
 	}
 
 	if (etage_ascenseur == 4)
@@ -341,6 +325,7 @@ static void ascenseur_aller(const std::string& direction)
 		}
 		else std::cout << "MOT DE PASSE INCORRECT. ACCÈS REFUSÉ.\n";
 	}
+	return true;
 }
 
 static void ascenseur_parler()
@@ -367,52 +352,26 @@ static void couloir_etage3_decrire()
 	if (!deja_pris("clé1")) std::cout << "Vous distinguez un carré de métal sur le sol.\n";
 }
 
-static void couloir_etage3_aller(const std::string& direction)
-{
-	if (direction == "nord") std::cout << "Il n'y a pas de porte dans cette direction.\n";
-	else if (direction == "sud")
-	{
-		std::cout << "Vous pénétrez dans l'ascenseur...\n\n";
-		changer_salle(ASCENSEUR);
-	}
-	else if (direction == "ouest")
-	{
-		if (!acces_salle_de_vie_officiers) std::cout << "La porte est verrouillée.\n";
-		else
-		{
-			std::cout << "Vous prenez la porte ouest...\n";
-			changer_salle(SALLE_DE_VIE_OFFICIERS);
-		}
-	}
-	else
-	{
-		std::cout << "Vous prenez la porte est...\n";
-		changer_salle(SALLE_DE_VIE_LIEUTENANTS);
-	}
-}
+static const Sortie sorties_couloir_etage3[] = {
+	{ "sud", "Vous pénétrez dans l'ascenseur...\n\n", ASCENSEUR },
+	{ "ouest", "Vous prenez la porte ouest...\n", SALLE_DE_VIE_OFFICIERS, &acces_salle_de_vie_officiers },
+	{ "est", "Vous prenez la porte est...\n", SALLE_DE_VIE_LIEUTENANTS },
+};
 
 static void couloir_etage3_prendre()
 {
-	if (deja_pris("clé1")) prendre_default();
-	else
-	{
-		std::cout << "Vous trouvez une clé magnétique avec un '1' marqué dessus.\n";
-		ramasser("clé1");
-	}
+	prendre_une_fois("clé1", "Vous trouvez une clé magnétique avec un '1' marqué dessus.\n");
 }
 
 static bool couloir_etage3_utiliser(const std::string& objet)
 {
-	if (objet != "clé2") return false;
-	std::cout << "Vous insérez la clé magnétique dans une fente située à côté de la porte.\n";
-	retirer(objet);
-	acces_salle_de_vie_officiers = true;
-	return true;
+	return ouvrir_avec(objet, "clé2", "Vous insérez la clé magnétique dans une fente située à côté de la porte.\n", acces_salle_de_vie_officiers);
 }
 
 static const Salle couloir_etage3 = {
 	.decrire = couloir_etage3_decrire,
-	.aller = couloir_etage3_aller,
+	.sorties = sorties_couloir_etage3,
+	.ailleurs = "Il n'y a pas de porte dans cette direction.\n",
 	.prendre = couloir_etage3_prendre,
 	.utiliser = couloir_etage3_utiliser,
 };
@@ -429,46 +388,21 @@ static void salle_de_vie_officiers_decrire()
 		"La porte sud est celle de votre chambre. Les portes nord et ouest mènent vers les chambres de Wong et van Houten, respectivement.\n";
 }
 
-static void salle_de_vie_officiers_aller(const std::string& direction)
-{
-	if (direction == "nord")
-	{
-		if (acces_chambre_wong)
-		{
-			std::cout << "Vous pénétrez dans une chambre...\n";
-			changer_salle(CHAMBRE_WONG);
-		}
-		else std::cout << "La porte est verrouillée.\n";
-	}
-	else if (direction == "sud")
-	{
-		std::cout << "Vous pénétrez dans une chambre...\n";
-		changer_salle(CHAMBRE_MEREDITH);
-	}
-	else if (direction == "ouest")
-	{
-		std::cout << "Vous pénétrez dans une chambre...\n";
-		changer_salle(CHAMBRE_VAN_HOUTEN);
-	}
-	else
-	{
-		std::cout << "Vous sortez de la pièce...\n";
-		changer_salle(COULOIR_ETAGE3);
-	}
-}
+static const Sortie sorties_salle_de_vie_officiers[] = {
+	{ "nord", "Vous pénétrez dans une chambre...\n", CHAMBRE_WONG, &acces_chambre_wong },
+	{ "sud", "Vous pénétrez dans une chambre...\n", CHAMBRE_MEREDITH },
+	{ "ouest", "Vous pénétrez dans une chambre...\n", CHAMBRE_VAN_HOUTEN },
+	{ "est", "Vous sortez de la pièce...\n", COULOIR_ETAGE3 },
+};
 
 static bool salle_de_vie_officiers_utiliser(const std::string& objet)
 {
-	if (objet != "clé3") return false;
-	std::cout << "Vous insérez la clé magnétique dans une fente située à côté de la porte nord.\n";
-	retirer(objet);
-	acces_chambre_wong = true;
-	return true;
+	return ouvrir_avec(objet, "clé3", "Vous insérez la clé magnétique dans une fente située à côté de la porte nord.\n", acces_chambre_wong);
 }
 
 static const Salle salle_de_vie_officiers = {
 	.decrire = salle_de_vie_officiers_decrire,
-	.aller = salle_de_vie_officiers_aller,
+	.sorties = sorties_salle_de_vie_officiers,
 	.utiliser = salle_de_vie_officiers_utiliser,
 };
 
@@ -489,24 +423,19 @@ static void chambre_wong_decrire()
 	}
 }
 
-static void chambre_wong_aller(const std::string& direction)
-{
-	sortie_unique(direction, "sud", "Vous quittez la pièce...\n", SALLE_DE_VIE_OFFICIERS, "Vous ne pouvez pas sortir par là !\n");
-}
+static const Sortie sorties_chambre_wong[] = {
+	{ "sud", "Vous quittez la pièce...\n", SALLE_DE_VIE_OFFICIERS },
+};
 
 static void chambre_wong_prendre()
 {
-	if (deja_pris("tube")) prendre_default();
-	else
-	{
-		std::cout << "Vous prenez délicatement le tube d'antimatière.\n";
-		ramasser("tube");
-	}
+	prendre_une_fois("tube", "Vous prenez délicatement le tube d'antimatière.\n");
 }
 
 static const Salle chambre_wong = {
 	.decrire = chambre_wong_decrire,
-	.aller = chambre_wong_aller,
+	.sorties = sorties_chambre_wong,
+	.ailleurs = "Vous ne pouvez pas sortir par là !\n",
 	.prendre = chambre_wong_prendre,
 };
 
@@ -522,10 +451,9 @@ static void chambre_van_houten_decrire()
 	if (!deja_pris("poudre") && !deja_pris("feuilles")) std::cout << "Sur une étagère se trouvent les ingrédients nécessaires à la concoction d'une substance que les Bételgeusiens consomment souvent : la\npotion de Mère-Nature.\n";
 }
 
-static void chambre_van_houten_aller(const std::string& direction)
-{
-	sortie_unique(direction, "est", "Vous quittez la pièce...\n", SALLE_DE_VIE_OFFICIERS, "Vous ne pouvez pas sortir par là !\n");
-}
+static const Sortie sorties_chambre_van_houten[] = {
+	{ "est", "Vous quittez la pièce...\n", SALLE_DE_VIE_OFFICIERS },
+};
 
 static void chambre_van_houten_prendre()
 {
@@ -540,7 +468,8 @@ static void chambre_van_houten_prendre()
 
 static const Salle chambre_van_houten = {
 	.decrire = chambre_van_houten_decrire,
-	.aller = chambre_van_houten_aller,
+	.sorties = sorties_chambre_van_houten,
+	.ailleurs = "Vous ne pouvez pas sortir par là !\n",
 	.prendre = chambre_van_houten_prendre,
 };
 
@@ -556,24 +485,19 @@ static void chambre_meredith_decrire()
 		"Une photo dédicacée de la princesse Roryn est posée sur votre bureau. Vous la regardez tristement.\n";
 }
 
-static void chambre_meredith_aller(const std::string& direction)
-{
-	sortie_unique(direction, "nord", "Vous quittez la pièce...\n", SALLE_DE_VIE_OFFICIERS, "Vous ne pouvez pas sortir par là !\n");
-}
+static const Sortie sorties_chambre_meredith[] = {
+	{ "nord", "Vous quittez la pièce...\n", SALLE_DE_VIE_OFFICIERS },
+};
 
 static void chambre_meredith_prendre()
 {
-	if (possede("note1")) prendre_default();
-	else
-	{
-		std::cout << "Une petite note écrite de votre main vous intrigue. Vous la saisissez.\n";
-		ramasser("note1");
-	}
+	prendre_une_fois("note1", "Une petite note écrite de votre main vous intrigue. Vous la saisissez.\n");
 }
 
 static const Salle chambre_meredith = {
 	.decrire = chambre_meredith_decrire,
-	.aller = chambre_meredith_aller,
+	.sorties = sorties_chambre_meredith,
+	.ailleurs = "Vous ne pouvez pas sortir par là !\n",
 	.prendre = chambre_meredith_prendre,
 };
 
@@ -589,33 +513,16 @@ static void salle_de_vie_lieutenants_decrire()
 		"Les portes nord, sud et est mènent aux chambres de Detmer, Lawrence et Brett, respectivement.\n";
 }
 
-static void salle_de_vie_lieutenants_aller(const std::string& direction)
-{
-	if (direction == "nord")
-	{
-		std::cout << "Vous pénétrez dans une chambre...\n";
-		changer_salle(BUREAU_DETMER);
-	}
-	else if (direction == "sud")
-	{
-		std::cout << "Vous pénétrez dans une chambre...\n";
-		changer_salle(BUREAU_LAWRENCE);
-	}
-	else if (direction == "est")
-	{
-		std::cout << "Vous pénétrez dans une chambre...\n";
-		changer_salle(BUREAU_BRETT);
-	}
-	else
-	{
-		std::cout << "Vous sortez de la pièce...\n";
-		changer_salle(COULOIR_ETAGE3);
-	}
-}
+static const Sortie sorties_salle_de_vie_lieutenants[] = {
+	{ "nord", "Vous pénétrez dans une chambre...\n", BUREAU_DETMER },
+	{ "sud", "Vous pénétrez dans une chambre...\n", BUREAU_LAWRENCE },
+	{ "est", "Vous pénétrez dans une chambre...\n", BUREAU_BRETT },
+	{ "ouest", "Vous sortez de la pièce...\n", COULOIR_ETAGE3 },
+};
 
 static const Salle salle_de_vie_lieutenants = {
 	.decrire = salle_de_vie_lieutenants_decrire,
-	.aller = salle_de_vie_lieutenants_aller,
+	.sorties = sorties_salle_de_vie_lieutenants,
 };
 
 // ============================================================
@@ -630,24 +537,19 @@ static void bureau_detmer_decrire()
 		"Il n'y a, à première vue, rien qui ne soit digne d'intérêt dans cette salle.\n";
 }
 
-static void bureau_detmer_aller(const std::string& direction)
-{
-	sortie_unique(direction, "sud", "Vous quittez la pièce...\n", SALLE_DE_VIE_LIEUTENANTS, "Vous ne pouvez pas sortir par là !\n");
-}
+static const Sortie sorties_bureau_detmer[] = {
+	{ "sud", "Vous quittez la pièce...\n", SALLE_DE_VIE_LIEUTENANTS },
+};
 
 static void bureau_detmer_prendre()
 {
-	if (deja_pris("eau")) prendre_default();
-	else
-	{
-		std::cout << "Vous prenez une bouteille d'eau.\n";
-		ramasser("eau");
-	}
+	prendre_une_fois("eau", "Vous prenez une bouteille d'eau.\n");
 }
 
 static const Salle bureau_detmer = {
 	.decrire = bureau_detmer_decrire,
-	.aller = bureau_detmer_aller,
+	.sorties = sorties_bureau_detmer,
+	.ailleurs = "Vous ne pouvez pas sortir par là !\n",
 	.prendre = bureau_detmer_prendre,
 };
 
@@ -662,26 +564,21 @@ static void bureau_lawrence_decrire()
 		"Ce bureau est un bazar indescriptible...\n";
 }
 
-static void bureau_lawrence_aller(const std::string& direction)
-{
-	sortie_unique(direction, "nord", "Vous quittez la pièce...\n", SALLE_DE_VIE_LIEUTENANTS, "Vous ne pouvez pas sortir par là !\n");
-}
+static const Sortie sorties_bureau_lawrence[] = {
+	{ "nord", "Vous quittez la pièce...\n", SALLE_DE_VIE_LIEUTENANTS },
+};
 
 static void bureau_lawrence_prendre()
 {
-	if (deja_pris("clé3")) prendre_default();
-	else
-	{
-		std::cout <<
-			"En fouillant dans les affaires désordonnées, vous trouvez une clé magnétique avec un '3' marqué dessus.\n"
-			"Vous vous demandez ce qu'elle fait ici avant de vous souvenir que l'un de vos officiers, le Lieutenant Wong, a perdu la clé de sa\nchambre juste avant son départ en permission.\n";
-		ramasser("clé3");
-	}
+	prendre_une_fois("clé3",
+		"En fouillant dans les affaires désordonnées, vous trouvez une clé magnétique avec un '3' marqué dessus.\n"
+		"Vous vous demandez ce qu'elle fait ici avant de vous souvenir que l'un de vos officiers, le Lieutenant Wong, a perdu la clé de sa\nchambre juste avant son départ en permission.\n");
 }
 
 static const Salle bureau_lawrence = {
 	.decrire = bureau_lawrence_decrire,
-	.aller = bureau_lawrence_aller,
+	.sorties = sorties_bureau_lawrence,
+	.ailleurs = "Vous ne pouvez pas sortir par là !\n",
 	.prendre = bureau_lawrence_prendre,
 };
 
@@ -697,24 +594,19 @@ static void bureau_brett_decrire()
 	if (!deja_pris("carte")) std::cout << "Une carte holographique de l'espace illumine la pièce.\n";
 }
 
-static void bureau_brett_aller(const std::string& direction)
-{
-	sortie_unique(direction, "ouest", "Vous quittez la pièce...\n", SALLE_DE_VIE_LIEUTENANTS, "Vous ne pouvez pas sortir par là !\n");
-}
+static const Sortie sorties_bureau_brett[] = {
+	{ "ouest", "Vous quittez la pièce...\n", SALLE_DE_VIE_LIEUTENANTS },
+};
 
 static void bureau_brett_prendre()
 {
-	if (deja_pris("carte")) prendre_default();
-	else
-	{
-		std::cout << "Vous débranchez la carte holographique et la prenez avec vous.\n";
-		ramasser("carte");
-	}
+	prendre_une_fois("carte", "Vous débranchez la carte holographique et la prenez avec vous.\n");
 }
 
 static const Salle bureau_brett = {
 	.decrire = bureau_brett_decrire,
-	.aller = bureau_brett_aller,
+	.sorties = sorties_bureau_brett,
+	.ailleurs = "Vous ne pouvez pas sortir par là !\n",
 	.prendre = bureau_brett_prendre,
 };
 
@@ -730,30 +622,16 @@ static void couloir_etage2_decrire()
 		"Il y a deux portes à l'ouest et à l'est.\n";
 }
 
-static void couloir_etage2_aller(const std::string& direction)
-{
-	if (direction == "nord") std::cout << "Il n'y a pas de porte dans cette direction.\n";
-	else if (direction == "sud")
-	{
-		std::cout << "Vous pénétrez dans l'ascenseur...\n\n";
-		changer_salle(ASCENSEUR);
-	}
-	else if (direction == "ouest")
-	{
-		std::cout << "Vous prenez la porte ouest...\n";
-		changer_salle(DORTOIR_SOLDATS);
-	}
-	else
-	{
-		std::cout << "Vous prenez la porte est...\n";
-		changer_salle(SALLE_D_EAU);
-		salle_d_eau_visitee = true;
-	}
-}
+static const Sortie sorties_couloir_etage2[] = {
+	{ "sud", "Vous pénétrez dans l'ascenseur...\n\n", ASCENSEUR },
+	{ "ouest", "Vous prenez la porte ouest...\n", DORTOIR_SOLDATS },
+	{ "est", "Vous prenez la porte est...\n", SALLE_D_EAU },
+};
 
 static const Salle couloir_etage2 = {
 	.decrire = couloir_etage2_decrire,
-	.aller = couloir_etage2_aller,
+	.sorties = sorties_couloir_etage2,
+	.ailleurs = "Il n'y a pas de porte dans cette direction.\n",
 };
 
 // ============================================================
@@ -767,21 +645,15 @@ static void dortoir_soldats_decrire()
 		"Cette pièce est immense et remplie de lits superposés et de casiers. Vous trouverez peut-être quelque chose d'intéressant...\n";
 }
 
-static void dortoir_soldats_aller(const std::string& direction)
-{
-	sortie_unique(direction, "est", "Vous sortez des dortoirs...\n", COULOIR_ETAGE2, "La sortie n'est pas dans cette direction !\n");
-}
+static const Sortie sorties_dortoir_soldats[] = {
+	{ "est", "Vous sortez des dortoirs...\n", COULOIR_ETAGE2 },
+};
 
 static void dortoir_soldats_prendre()
 {
-	if (deja_pris("serviette")) prendre_default();
-	else
-	{
-		std::cout <<
-			"Vous constatez avec désarroi que beaucoup d'effets personnels n'ont pas été rangés dans les casiers avant les départs en permission.\n"
-			"En fouillant sous les lits superposés, vous trouvez une serviette de bain.\n";
-		ramasser("serviette");
-	}
+	prendre_une_fois("serviette",
+		"Vous constatez avec désarroi que beaucoup d'effets personnels n'ont pas été rangés dans les casiers avant les départs en permission.\n"
+		"En fouillant sous les lits superposés, vous trouvez une serviette de bain.\n");
 }
 
 static void dortoir_soldats_parler()
@@ -791,7 +663,8 @@ static void dortoir_soldats_parler()
 
 static const Salle dortoir_soldats = {
 	.decrire = dortoir_soldats_decrire,
-	.aller = dortoir_soldats_aller,
+	.sorties = sorties_dortoir_soldats,
+	.ailleurs = "La sortie n'est pas dans cette direction !\n",
 	.prendre = dortoir_soldats_prendre,
 	.parler = dortoir_soldats_parler,
 };
@@ -805,37 +678,30 @@ static void salle_d_eau_decrire()
 	std::cout << "Vous êtes dans la salle d'eau commune des Soldats.\n";
 	if (acces_salle_d_eau_femmes) std::cout << "Les deux salles d'eau sont ouvertes.\n";
 	else std::cout << "Celle des hommes est ouverte, mais celle des femmes est verrouillée et c'est Sugar qui a la clé.\n";
+	salle_d_eau_visitee = true;
 }
 
-static void salle_d_eau_aller(const std::string& direction)
-{
-	sortie_unique(direction, "ouest", "Vous sortez de la salle d'eau...\n", COULOIR_ETAGE2, "La sortie n'est pas dans cette direction !\n");
-}
+static const Sortie sorties_salle_d_eau[] = {
+	{ "ouest", "Vous sortez de la salle d'eau...\n", COULOIR_ETAGE2 },
+};
 
 static void salle_d_eau_prendre()
 {
-	if (acces_salle_d_eau_femmes && !deja_pris("clé2"))
-	{
-		std::cout <<
-			"En inspectant les cabines de douche des femmes, vous trouvez une clé magnétique avec un '2' marqué dessus.\n"
-			"Mais qu'est-ce que ça fait là ??\n";
-		ramasser("clé2");
-	}
-	else prendre_default();
+	if (!acces_salle_d_eau_femmes) prendre_default();
+	else prendre_une_fois("clé2",
+		"En inspectant les cabines de douche des femmes, vous trouvez une clé magnétique avec un '2' marqué dessus.\n"
+		"Mais qu'est-ce que ça fait là ??\n");
 }
 
 static bool salle_d_eau_utiliser(const std::string& objet)
 {
-	if (objet != "clé4") return false;
-	std::cout << "Vous insérez la clé magnétique dans une fente située près de la porte de la salle d'eau des femmes.\n";
-	retirer(objet);
-	acces_salle_d_eau_femmes = true;
-	return true;
+	return ouvrir_avec(objet, "clé4", "Vous insérez la clé magnétique dans une fente située près de la porte de la salle d'eau des femmes.\n", acces_salle_d_eau_femmes);
 }
 
 static const Salle salle_d_eau_salle = {
 	.decrire = salle_d_eau_decrire,
-	.aller = salle_d_eau_aller,
+	.sorties = sorties_salle_d_eau,
+	.ailleurs = "La sortie n'est pas dans cette direction !\n",
 	.prendre = salle_d_eau_prendre,
 	.utiliser = salle_d_eau_utiliser,
 };
@@ -852,29 +718,16 @@ static void couloir_etage1_decrire()
 		"Il y a deux portes à l'ouest et à l'est.\n";
 }
 
-static void couloir_etage1_aller(const std::string& direction)
-{
-	if (direction == "nord") std::cout << "Il n'y a pas de porte dans cette direction...\n";
-	else if (direction == "sud")
-	{
-		std::cout << "Vous pénétrez dans l'ascenseur...\n\n";
-		changer_salle(ASCENSEUR);
-	}
-	else if (direction == "ouest")
-	{
-		std::cout << "Vous prenez la porte ouest...\n";
-		changer_salle(REFECTOIRE);
-	}
-	else
-	{
-		std::cout << "Vous prenez la porte est...\n";
-		changer_salle(SALLE_POLYVALENTE);
-	}
-}
+static const Sortie sorties_couloir_etage1[] = {
+	{ "sud", "Vous pénétrez dans l'ascenseur...\n\n", ASCENSEUR },
+	{ "ouest", "Vous prenez la porte ouest...\n", REFECTOIRE },
+	{ "est", "Vous prenez la porte est...\n", SALLE_POLYVALENTE },
+};
 
 static const Salle couloir_etage1 = {
 	.decrire = couloir_etage1_decrire,
-	.aller = couloir_etage1_aller,
+	.sorties = sorties_couloir_etage1,
+	.ailleurs = "Il n'y a pas de porte dans cette direction...\n",
 };
 
 // ============================================================
@@ -889,33 +742,14 @@ static void refectoire_decrire()
 		"Une porte en fer à l'ouest mène vers les cuisines.\n";
 }
 
-static void refectoire_aller(const std::string& direction)
-{
-	if (direction == "ouest")
-	{
-		if (acces_cuisines)
-		{
-			std::cout << "Vous prenez la porte ouest...\n";
-			changer_salle(CUISINES);
-		}
-		else std::cout << "La porte est bloquée et impossible à ouvrir.\n";
-	}
-	else if (direction == "est")
-	{
-		std::cout << "Vous prenez la porte est...\n";
-		changer_salle(COULOIR_ETAGE1);
-	}
-	else std::cout << "Il n'y a pas de porte dans cette direction.\n";
-}
+static const Sortie sorties_refectoire[] = {
+	{ "ouest", "Vous prenez la porte ouest...\n", CUISINES, &acces_cuisines, "La porte est bloquée et impossible à ouvrir.\n" },
+	{ "est", "Vous prenez la porte est...\n", COULOIR_ETAGE1 },
+};
 
 static void refectoire_prendre()
 {
-	if (deja_pris("pain")) std::cout << "La nourriture qui traîne est immangeable.\n";
-	else
-	{
-		std::cout << "Vous trouvez un quignon de pain.\n";
-		ramasser("pain");
-	}
+	prendre_une_fois("pain", "Vous trouvez un quignon de pain.\n", "La nourriture qui traîne est immangeable.\n");
 }
 
 static bool refectoire_utiliser(const std::string& objet)
@@ -935,7 +769,8 @@ static bool refectoire_utiliser(const std::string& objet)
 
 static const Salle refectoire = {
 	.decrire = refectoire_decrire,
-	.aller = refectoire_aller,
+	.sorties = sorties_refectoire,
+	.ailleurs = "Il n'y a pas de porte dans cette direction.\n",
 	.prendre = refectoire_prendre,
 	.utiliser = refectoire_utiliser,
 };
@@ -953,26 +788,22 @@ static void cuisines_decrire()
 		"Pour sortir, prenez la porte est.\n";
 }
 
-static void cuisines_aller(const std::string& direction)
-{
-	sortie_unique(direction, "est", "Vous sortez des cuisines...\n", REFECTOIRE, "La sortie n'est pas dans cette direction !\n");
-}
+static const Sortie sorties_cuisines[] = {
+	{ "est", "Vous sortez des cuisines...\n", REFECTOIRE },
+};
 
 static void cuisines_prendre()
 {
-	if (deja_pris("poulpe")) std::cout << "Vous ouvrez le réfrigérateur, mais vous le refermez aussitôt car vous réalisez que vous avez déjà pris un tentacule de poulpe.\n";
-	else
-	{
-		std::cout <<
-			"Vous ouvrez le réfrigérateur. Les seules nourritures qui restent sont des tentacules de poulpe. Vous n'en mangez jamais car vous\ntrouvez ça infect.\n"
-			"Vous prenez un tentacule et laissez le reste en place.\n";
-		ramasser("poulpe");
-	}
+	prendre_une_fois("poulpe",
+		"Vous ouvrez le réfrigérateur. Les seules nourritures qui restent sont des tentacules de poulpe. Vous n'en mangez jamais car vous\ntrouvez ça infect.\n"
+		"Vous prenez un tentacule et laissez le reste en place.\n",
+		"Vous ouvrez le réfrigérateur, mais vous le refermez aussitôt car vous réalisez que vous avez déjà pris un tentacule de poulpe.\n");
 }
 
 static const Salle cuisines = {
 	.decrire = cuisines_decrire,
-	.aller = cuisines_aller,
+	.sorties = sorties_cuisines,
+	.ailleurs = "La sortie n'est pas dans cette direction !\n",
 	.prendre = cuisines_prendre,
 };
 
@@ -988,10 +819,9 @@ static void salle_polyvalente_decrire()
 		"Pour sortir, prenez la porte ouest.\n";
 }
 
-static void salle_polyvalente_aller(const std::string& direction)
-{
-	sortie_unique(direction, "ouest", "Vous sortez de la salle polyvalente...\n", COULOIR_ETAGE1, "La sortie n'est pas dans cette direction !\n");
-}
+static const Sortie sorties_salle_polyvalente[] = {
+	{ "ouest", "Vous sortez de la salle polyvalente...\n", COULOIR_ETAGE1 },
+};
 
 static void salle_polyvalente_prendre()
 {
@@ -1041,7 +871,8 @@ static bool salle_polyvalente_utiliser(const std::string& objet)
 
 static const Salle salle_polyvalente = {
 	.decrire = salle_polyvalente_decrire,
-	.aller = salle_polyvalente_aller,
+	.sorties = sorties_salle_polyvalente,
+	.ailleurs = "La sortie n'est pas dans cette direction !\n",
 	.prendre = salle_polyvalente_prendre,
 	.utiliser = salle_polyvalente_utiliser,
 };
@@ -1058,42 +889,21 @@ static void couloir_etage0_decrire()
 		"Il y a deux portes à l'ouest et à l'est.\n";
 }
 
-static void couloir_etage0_aller(const std::string& direction)
-{
-	if (direction == "nord") std::cout << "Ce n'est clairement pas le moment de sortir du Spacerunner ! Vous avez une Princesse à sauver !\n";
-	else if (direction == "sud")
-	{
-		std::cout << "Vous pénétrez dans l'ascenseur...\n\n";
-		changer_salle(ASCENSEUR);
-	}
-	else if (direction == "ouest")
-	{
-		if (acces_infirmerie)
-		{
-			std::cout << "Vous prenez la porte ouest...\n";
-			changer_salle(INFIRMERIE);
-		}
-		else std::cout << "La porte est verrouillée.\n";
-	}
-	else
-	{
-		std::cout << "Vous prenez la porte est...\n";
-		changer_salle(SALLE_DES_ARMES);
-	}
-}
+static const Sortie sorties_couloir_etage0[] = {
+	{ "sud", "Vous pénétrez dans l'ascenseur...\n\n", ASCENSEUR },
+	{ "ouest", "Vous prenez la porte ouest...\n", INFIRMERIE, &acces_infirmerie },
+	{ "est", "Vous prenez la porte est...\n", SALLE_DES_ARMES },
+};
 
 static bool couloir_etage0_utiliser(const std::string& objet)
 {
-	if (objet != "clé1") return false;
-	std::cout << "Vous insérez la clé magnétique dans une fente située à côté de la porte.\n";
-	retirer(objet);
-	acces_infirmerie = true;
-	return true;
+	return ouvrir_avec(objet, "clé1", "Vous insérez la clé magnétique dans une fente située à côté de la porte.\n", acces_infirmerie);
 }
 
 static const Salle couloir_etage0 = {
 	.decrire = couloir_etage0_decrire,
-	.aller = couloir_etage0_aller,
+	.sorties = sorties_couloir_etage0,
+	.ailleurs = "Ce n'est clairement pas le moment de sortir du Spacerunner ! Vous avez une Princesse à sauver !\n",
 	.utiliser = couloir_etage0_utiliser,
 };
 
@@ -1123,37 +933,24 @@ static void infirmerie_decrire()
 	}
 }
 
-static void infirmerie_aller(const std::string& direction)
-{
-	if (direction == "nord")
-	{
-		std::cout << "Vous pénétrez dans les dortoirs...\n";
-		changer_salle(DORTOIR_INFIRMERIE);
-	}
-	else if (direction == "est")
-	{
-		std::cout << "Vous sortez de l'infirmerie...\n";
-		changer_salle(COULOIR_ETAGE0);
-	}
-	else std::cout << "Il n'y a pas de porte dans cette direction.\n";
-}
+static const Sortie sorties_infirmerie[] = {
+	{ "nord", "Vous pénétrez dans les dortoirs...\n", DORTOIR_INFIRMERIE },
+	{ "est", "Vous sortez de l'infirmerie...\n", COULOIR_ETAGE0 },
+};
 
 static void infirmerie_prendre()
 {
 	if (!coffre_ouvert) std::cout << "Le coffre-fort est fermé.\n";
-	else if (possede("dossiers")) std::cout << "Il ne vaut mieux pas trop toucher aux affaires du Professeur. Il risque de s'en apercevoir.\n";
-	else
-	{
-		std::cout <<
-			"Dans le coffre-fort se trouvent divers médicaments pouvant provoquer de fortes dépendances, ainsi que les dossiers médicaux de tous les passagers du Spacerunner.\n"
-			"Vous prenez les dossiers médicaux des officiers et laissez le reste.\n";
-		ramasser("dossiers");
-	}
+	else prendre_une_fois("dossiers",
+		"Dans le coffre-fort se trouvent divers médicaments pouvant provoquer de fortes dépendances, ainsi que les dossiers médicaux de tous les passagers du Spacerunner.\n"
+		"Vous prenez les dossiers médicaux des officiers et laissez le reste.\n",
+		"Il ne vaut mieux pas trop toucher aux affaires du Professeur. Il risque de s'en apercevoir.\n");
 }
 
 static const Salle infirmerie = {
 	.decrire = infirmerie_decrire,
-	.aller = infirmerie_aller,
+	.sorties = sorties_infirmerie,
+	.ailleurs = "Il n'y a pas de porte dans cette direction.\n",
 	.prendre = infirmerie_prendre,
 };
 
@@ -1169,24 +966,19 @@ static void dortoir_infirmerie_decrire()
 		"Une lampe à la lumière douce et apaisante éclaire la pièce. Vous vous remémorez les semaines que vous y avez passées alité, victime\ndu syndrome des Sauts Froids, avec le Professeur et Roryn à votre chevet.\n";
 }
 
-static void dortoir_infirmerie_aller(const std::string& direction)
-{
-	sortie_unique(direction, "sud", "Vous retournez dans l'infirmerie...\n", INFIRMERIE, "Il n'y a pas de porte dans cette direction.\n");
-}
+static const Sortie sorties_dortoir_infirmerie[] = {
+	{ "sud", "Vous retournez dans l'infirmerie...\n", INFIRMERIE },
+};
 
 static void dortoir_infirmerie_prendre()
 {
-	if (possede("note2")) prendre_default();
-	else
-	{
-		std::cout << "En fouillant dans le dortoir, vous trouvez une feuille de bloc-note.\n";
-		ramasser("note2");
-	}
+	prendre_une_fois("note2", "En fouillant dans le dortoir, vous trouvez une feuille de bloc-note.\n");
 }
 
 static const Salle dortoir_infirmerie = {
 	.decrire = dortoir_infirmerie_decrire,
-	.aller = dortoir_infirmerie_aller,
+	.sorties = sorties_dortoir_infirmerie,
+	.ailleurs = "Il n'y a pas de porte dans cette direction.\n",
 	.prendre = dortoir_infirmerie_prendre,
 };
 
@@ -1202,37 +994,24 @@ static void salle_des_armes_decrire()
 		"Il y a des fusils à photons et des pistolets laser.\n";
 }
 
-static void salle_des_armes_aller(const std::string& direction)
-{
-	if (direction == "nord")
-	{
-		std::cout << "Vous pénétrez dans une pièce annexe...\n";
-		changer_salle(SALLE_DES_MISSILES);
-	}
-	else if (direction == "ouest")
-	{
-		std::cout << "Vous retournez dans le couloir...\n";
-		changer_salle(COULOIR_ETAGE0);
-	}
-	else std::cout << "Il n'y a pas de porte dans cette direction.\n";
-}
+static const Sortie sorties_salle_des_armes[] = {
+	{ "nord", "Vous pénétrez dans une pièce annexe...\n", SALLE_DES_MISSILES },
+	{ "ouest", "Vous retournez dans le couloir...\n", COULOIR_ETAGE0 },
+};
 
 static void salle_des_armes_prendre()
 {
-	if (deja_pris("pistolet")) std::cout << "Vous êtes déjà armé !\n";
-	else
-	{
-		std::cout <<
-			"Vous prenez un pistolet laser parce que cette arme est cool.\n"
-			"(Et aussi parce que vous éprouvez une aversion totale pour les fusils à photons depuis votre entraînement militaire infernal à\nl'Académie des Uniformes Rouges...)\n";
-		ramasser("pistolet");
-		verifier_decollage();
-	}
+	bool vient_de_le_prendre = prendre_une_fois("pistolet",
+		"Vous prenez un pistolet laser parce que cette arme est cool.\n"
+		"(Et aussi parce que vous éprouvez une aversion totale pour les fusils à photons depuis votre entraînement militaire infernal à\nl'Académie des Uniformes Rouges...)\n",
+		"Vous êtes déjà armé !\n");
+	if (vient_de_le_prendre) verifier_decollage();
 }
 
 static const Salle salle_des_armes = {
 	.decrire = salle_des_armes_decrire,
-	.aller = salle_des_armes_aller,
+	.sorties = sorties_salle_des_armes,
+	.ailleurs = "Il n'y a pas de porte dans cette direction.\n",
 	.prendre = salle_des_armes_prendre,
 };
 
@@ -1255,10 +1034,9 @@ static void salle_des_missiles_decrire()
 	}
 }
 
-static void salle_des_missiles_aller(const std::string& direction)
-{
-	sortie_unique(direction, "sud", "Vous retournez dans la salle principale...\n", SALLE_DES_ARMES, "Il n'y a pas de porte dans cette direction.\n");
-}
+static const Sortie sorties_salle_des_missiles[] = {
+	{ "sud", "Vous retournez dans la salle principale...\n", SALLE_DES_ARMES },
+};
 
 static void salle_des_missiles_prendre()
 {
@@ -1295,7 +1073,8 @@ static bool salle_des_missiles_utiliser(const std::string& objet)
 
 static const Salle salle_des_missiles = {
 	.decrire = salle_des_missiles_decrire,
-	.aller = salle_des_missiles_aller,
+	.sorties = sorties_salle_des_missiles,
+	.ailleurs = "Il n'y a pas de porte dans cette direction.\n",
 	.prendre = salle_des_missiles_prendre,
 	.utiliser = salle_des_missiles_utiliser,
 };
@@ -1320,10 +1099,9 @@ static void salle_des_machines_decrire()
 	if (!deja_pris("couvercle")) std::cout << "La première étape consiste à enlever le couvercle du compartiment où est stockée l'antimatière.\n";
 }
 
-static void salle_des_machines_aller(const std::string& direction)
-{
-	sortie_unique(direction, "sud", "Vous pénétrez dans l'ascenseur...\n\n", ASCENSEUR, "Il n'y a pas de porte dans cette direction. Pour sortir, prenez l'ascenseur au sud.\n");
-}
+static const Sortie sorties_salle_des_machines[] = {
+	{ "sud", "Vous pénétrez dans l'ascenseur...\n\n", ASCENSEUR },
+};
 
 static void salle_des_machines_prendre()
 {
@@ -1404,7 +1182,8 @@ static bool salle_des_machines_utiliser(const std::string& objet)
 
 static const Salle salle_des_machines = {
 	.decrire = salle_des_machines_decrire,
-	.aller = salle_des_machines_aller,
+	.sorties = sorties_salle_des_machines,
+	.ailleurs = "Il n'y a pas de porte dans cette direction. Pour sortir, prenez l'ascenseur au sud.\n",
 	.prendre = salle_des_machines_prendre,
 	.utiliser = salle_des_machines_utiliser,
 };

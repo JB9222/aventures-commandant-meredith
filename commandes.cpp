@@ -119,4 +119,5 @@ void commandes(const std::string& commande, const std::string& nom)
 	}
 	else if (commande == "regarder") afficher_description_salle();
 	else if (commande == "utiliser") utiliser(nom);
+	else std::cout << "Je ne connais pas la commande '" << commande << "'. Tapez 'aide' pour lire la liste des commandes.\n";
 }

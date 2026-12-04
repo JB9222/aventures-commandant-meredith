@@ -10,6 +10,33 @@ namespace niveau2
 {
 
 // ============================================================
+// L'état du niveau 2
+// ============================================================
+
+static int etage_ascenseur = 4; // de -1 (la salle des machines) à 4 (la passerelle)
+
+// Les portes fermées au début du niveau
+static bool acces_salle_de_vie_officiers = false; // clé 2
+static bool acces_chambre_wong = false;           // clé 3
+static bool acces_salle_d_eau_femmes = false;     // clé 4
+static bool acces_infirmerie = false;             // clé 1
+static bool acces_cuisines = false;               // pied-de-biche
+static bool acces_salle_des_machines = false;     // mot de passe
+
+static bool salle_d_eau_visitee = false;  // Le joueur est-il entré dans la salle d'eau ? (Sugar lui donne alors la clé 4)
+static bool chat_parti = false;           // Le joueur a-t-il fait fuir Félicie le chat ?
+static bool coffre_ouvert = false;        // Le joueur a-t-il ouvert le coffre-fort de l'infirmerie ?
+
+// La réparation du moteur, étape par étape
+static bool couvercle_debloque = false;   // Le couvercle a-t-il été débloqué au pied-de-biche ?
+static bool tube_change = false;          // Le tube d'antimatière a-t-il été changé ?
+static bool compartiment_nettoye = false; // Le compartiment a-t-il été nettoyé avec la serviette ?
+static bool moteur_repare = false;        // Le couvercle a-t-il été remis en place ?
+
+static bool remonte_passerelle = false;   // Le joueur a-t-il annoncé la réparation du moteur sur la passerelle ?
+static bool decollage_possible = false;   // Plus rien ne s'oppose au décollage : il suffit de parler au pilote
+
+// ============================================================
 // Fonctions utilisées par plusieurs salles
 // ============================================================
 
@@ -23,7 +50,7 @@ bool carte_et_potion_donnees()
 	return deja_utilise("carte") && deja_utilise("potion");
 }
 
-// Appelé après avoir donné la carte ou la potion sur la passerelle
+// Appelé après avoir donné la carte ou la potion sur la passerelle, et après avoir pris le pistolet
 static void verifier_decollage()
 {
 	if (carte_et_potion_donnees())
@@ -97,7 +124,7 @@ static void parler_a_sugar()
 		}
 		else moteur();
 	}
-	else if (salle_d_eau)
+	else if (salle_d_eau_visitee)
 	{
 		if (deja_pris("clé4"))
 		{
@@ -193,7 +220,7 @@ static void parler_a_corbin()
 			std::cout << "- Merci Professeur. Mais ceci n'est pas une liste ! On dirait un conte pour enfants !\n";
 			std::cout << "- C'est parce que la potion est mortelle à forte dose, y compris pour les Bételgeusiens, et la recette ne doit pas tomber dans les mains de personnes mal intentionnées.\n";
 			std::cout << "- Très bien Professeur.\n";
-			inventaire.push_back("liste");
+			ramasser("liste");
 			ramasser("bol");
 		}
 	}
@@ -243,34 +270,25 @@ static const Salle passerelle = {
 // ============================================================
 
 // Déplace l'ascenseur à l'étage demandé
-static void ascenseur(const std::string& etage)
+static void ascenseur(const std::string& reponse)
 {
-	int etage_temp;
-	try
-	{
-		etage_temp = std::stoi(etage);
-	}
-	catch (const std::exception&) // stoi échoue si on tape autre chose qu'un nombre
-	{
-		etage_temp = -2; // étage invalide
-	}
+	int etage = -2; // reste invalide si le joueur tape autre chose qu'un nombre
+	try { etage = std::stoi(reponse); }
+	catch (const std::exception&) {}
 
-	if (etage_temp > -2 && etage_temp < 5)
+	if (etage < -1 || etage > 4) std::cout << "Cet étage n'existe pas ! (Entrer la commande 'regarder' pour recommencer)\n";
+	else if (etage == etage_ascenseur) std::cout << "Vous êtes à cet étage ! (Entrer la commande 'regarder' pour recommencer)\n";
+	else
 	{
-		if (etage_temp == num_etage_spacerunner) std::cout << "Vous êtes à cet étage ! (Entrer la commande 'regarder' pour recommencer)\n";
-		else
-		{
-			num_etage_spacerunner = etage_temp;
-			std::cout << "L'ascenseur démarre...\nVous êtes arrivé à l'étage " << num_etage_spacerunner;
-		}
+		etage_ascenseur = etage;
+		std::cout << "L'ascenseur démarre...\nVous êtes arrivé à l'étage " << etage_ascenseur;
 	}
-	else std::cout << "Cet étage n'existe pas ! (Entrer la commande 'regarder' pour recommencer)\n";
 }
 
 static void ascenseur_decrire()
 {
 	std::cout << "Vous êtes dans l'ascenseur.\n";
-	std::cout << "Vous êtes à l'étage " << num_etage_spacerunner;
+	std::cout << "Vous êtes à l'étage " << etage_ascenseur;
 	std::cout << ".\nÀ quel étage voulez-vous vous rendre ? [-1/0/1/2/3/4]\n";
 	std::string etage;
 	std::getline(std::cin, etage);
@@ -285,52 +303,33 @@ static void ascenseur_aller(const std::string& direction)
 		return;
 	}
 
-	switch (num_etage_spacerunner)
+	if (etage_ascenseur == 4)
 	{
-		case -1:
-			if (acces_moteur)
-			{
-				std::cout << "Vous êtes à l'étage -1. Vous entrez dans la salle des machines.\n";
-				changer_salle(SALLE_DES_MACHINES);
-			}
-			else
-			{
-				std::cout << "VEUILLEZ DIRE LE MOT DE PASSE...\n";
-				std::string mdp;
-				std::getline(std::cin, mdp);
-				if (mdp == "alphabetatango")
-				{
-					std::cout << "MOT DE PASSE CORRECT. ACCÈS AUTORISÉ.\n\n";
-					acces_moteur = true;
-				}
-				else std::cout << "MOT DE PASSE INCORRECT. ACCÈS REFUSÉ.\n";
-			}
-			break;
-
-		case 0:
-			std::cout << "Vous êtes à l'étage 0. Vous sortez dans un couloir...\n";
-			changer_salle(COULOIR_ETAGE0);
-			break;
-
-		case 1:
-			std::cout << "Vous êtes à l'étage 1. Vous sortez dans un couloir...\n";
-			changer_salle(COULOIR_ETAGE1);
-			break;
-
-		case 2:
-			std::cout << "Vous êtes à l'étage 2. Vous sortez dans un couloir...\n";
-			changer_salle(COULOIR_ETAGE2);
-			break;
-
-		case 3:
-			std::cout << "Vous êtes à l'étage 3. Vous sortez dans un couloir...\n";
-			changer_salle(COULOIR_ETAGE3);
-			break;
-
-		case 4:
-			std::cout << "Vous êtes à l'étage 4. Vous entrez dans la passerelle...\n";
-			changer_salle(PASSERELLE);
-			break;
+		std::cout << "Vous êtes à l'étage 4. Vous entrez dans la passerelle...\n";
+		changer_salle(PASSERELLE);
+	}
+	else if (etage_ascenseur >= 0)
+	{
+		static const NumSalle couloirs[] = { COULOIR_ETAGE0, COULOIR_ETAGE1, COULOIR_ETAGE2, COULOIR_ETAGE3 };
+		std::cout << "Vous êtes à l'étage " << etage_ascenseur << ". Vous sortez dans un couloir...\n";
+		changer_salle(couloirs[etage_ascenseur]);
+	}
+	else if (acces_salle_des_machines)
+	{
+		std::cout << "Vous êtes à l'étage -1. Vous entrez dans la salle des machines.\n";
+		changer_salle(SALLE_DES_MACHINES);
+	}
+	else
+	{
+		std::cout << "VEUILLEZ DIRE LE MOT DE PASSE...\n";
+		std::string mdp;
+		std::getline(std::cin, mdp);
+		if (mdp == "alphabetatango")
+		{
+			std::cout << "MOT DE PASSE CORRECT. ACCÈS AUTORISÉ.\n\n";
+			acces_salle_des_machines = true;
+		}
+		else std::cout << "MOT DE PASSE INCORRECT. ACCÈS REFUSÉ.\n";
 	}
 }
 
@@ -367,7 +366,7 @@ static void couloir_etage3_aller(const std::string& direction)
 	}
 	else if (direction == "ouest")
 	{
-		if (!acces_salle3) std::cout << "La porte est verrouillée.\n";
+		if (!acces_salle_de_vie_officiers) std::cout << "La porte est verrouillée.\n";
 		else
 		{
 			std::cout << "Vous prenez la porte ouest...\n";
@@ -396,7 +395,7 @@ static bool couloir_etage3_utiliser(const std::string& objet)
 	if (objet != "clé2") return false;
 	std::cout << "Vous insérez la clé magnétique dans une fente située à côté de la porte.\n";
 	retirer(objet);
-	acces_salle3 = true;
+	acces_salle_de_vie_officiers = true;
 	return true;
 }
 
@@ -422,7 +421,7 @@ static void salle_de_vie_officiers_aller(const std::string& direction)
 {
 	if (direction == "nord")
 	{
-		if (acces_salle4)
+		if (acces_chambre_wong)
 		{
 			std::cout << "Vous pénétrez dans une chambre...\n";
 			changer_salle(CHAMBRE_WONG);
@@ -451,7 +450,7 @@ static bool salle_de_vie_officiers_utiliser(const std::string& objet)
 	if (objet != "clé3") return false;
 	std::cout << "Vous insérez la clé magnétique dans une fente située à côté de la porte nord.\n";
 	retirer(objet);
-	acces_salle4 = true;
+	acces_chambre_wong = true;
 	return true;
 }
 
@@ -552,7 +551,7 @@ static void chambre_meredith_prendre()
 	else
 	{
 		std::cout << "Une petite note écrite de votre main vous intrigue. Vous la saisissez.\n";
-		inventaire.push_back("note1");
+		ramasser("note1");
 	}
 }
 
@@ -726,7 +725,7 @@ static void couloir_etage2_aller(const std::string& direction)
 	{
 		std::cout << "Vous prenez la porte est...\n";
 		changer_salle(SALLE_D_EAU);
-		salle_d_eau = true;
+		salle_d_eau_visitee = true;
 	}
 }
 
@@ -780,7 +779,7 @@ static const Salle dortoir_soldats = {
 static void salle_d_eau_decrire()
 {
 	std::cout << "Vous êtes dans la salle d'eau commune des Soldats.\n";
-	if (acces_femmes) std::cout << "Les deux salles d'eau sont ouvertes.\n";
+	if (acces_salle_d_eau_femmes) std::cout << "Les deux salles d'eau sont ouvertes.\n";
 	else std::cout << "Celle des hommes est ouverte, mais celle des femmes est verrouillée et c'est Sugar qui a la clé.\n";
 }
 
@@ -791,7 +790,7 @@ static void salle_d_eau_aller(const std::string& direction)
 
 static void salle_d_eau_prendre()
 {
-	if (acces_femmes && !deja_pris("clé2"))
+	if (acces_salle_d_eau_femmes && !deja_pris("clé2"))
 	{
 		std::cout << "En inspectant les cabines de douche des femmes, vous trouvez une clé magnétique avec un '2' marqué dessus.\n";
 		std::cout << "Mais qu'est-ce que ça fait là ??\n";
@@ -805,7 +804,7 @@ static bool salle_d_eau_utiliser(const std::string& objet)
 	if (objet != "clé4") return false;
 	std::cout << "Vous insérez la clé magnétique dans une fente située près de la porte de la salle d'eau des femmes.\n";
 	retirer(objet);
-	acces_femmes = true;
+	acces_salle_d_eau_femmes = true;
 	return true;
 }
 
@@ -867,7 +866,7 @@ static void refectoire_aller(const std::string& direction)
 {
 	if (direction == "ouest")
 	{
-		if (acces_cuisines2)
+		if (acces_cuisines)
 		{
 			std::cout << "Vous prenez la porte ouest...\n";
 			changer_salle(CUISINES);
@@ -895,13 +894,13 @@ static void refectoire_prendre()
 static bool refectoire_utiliser(const std::string& objet)
 {
 	if (objet != "pied-de-biche") return false;
-	if (acces_cuisines2) std::cout << "La porte est déjà ouverte !\n";
+	if (acces_cuisines) std::cout << "La porte est déjà ouverte !\n";
 	else
 	{
 		std::cout << "Vous forcez l'ouverture de la porte de fer avec le pied-de-biche.\n";
 		std::cout << "Les cuisines du Spacerunner sont maintenant accessibles !\n";
 		std::cout << "Vous remettez le pied-de-biche dans votre inventaire.\n";
-		acces_cuisines2 = true;
+		acces_cuisines = true;
 	}
 	return true;
 }
@@ -1036,7 +1035,7 @@ static void couloir_etage0_aller(const std::string& direction)
 	}
 	else if (direction == "ouest")
 	{
-		if (acces_salle19)
+		if (acces_infirmerie)
 		{
 			std::cout << "Vous prenez la porte ouest...\n";
 			changer_salle(INFIRMERIE);
@@ -1055,7 +1054,7 @@ static bool couloir_etage0_utiliser(const std::string& objet)
 	if (objet != "clé1") return false;
 	std::cout << "Vous insérez la clé magnétique dans une fente située à côté de la porte.\n";
 	retirer(objet);
-	acces_salle19 = true;
+	acces_infirmerie = true;
 	return true;
 }
 
@@ -1112,7 +1111,7 @@ static void infirmerie_prendre()
 	{
 		std::cout << "Dans le coffre-fort se trouvent divers médicaments pouvant provoquer de fortes dépendances, ainsi que les dossiers médicaux de tous les passagers du Spacerunner.\n";
 		std::cout << "Vous prenez les dossiers médicaux des officiers et laissez le reste.\n";
-		inventaire.push_back("dossiers");
+		ramasser("dossiers");
 	}
 }
 
@@ -1144,7 +1143,7 @@ static void dortoir_infirmerie_prendre()
 	else
 	{
 		std::cout << "En fouillant dans le dortoir, vous trouvez une feuille de bloc-note.\n";
-		inventaire.push_back("note2");
+		ramasser("note2");
 	}
 }
 
@@ -1188,13 +1187,7 @@ static void salle_des_armes_prendre()
 		std::cout << "Vous prenez un pistolet laser parce que cette arme est cool.\n";
 		std::cout << "(Et aussi parce que vous éprouvez une aversion totale pour les fusils à photons depuis votre entraînement militaire infernal à\nl'Académie des Uniformes Rouges...)\n";
 		ramasser("pistolet");
-
-		// Si la carte et la potion ont déjà été données, plus rien n'empêche le décollage
-		if (carte_et_potion_donnees())
-		{
-			std::cout << "Le Spacerunner peut (enfin) décoller. Parlez au pilote pour enclencher la procédure.\n";
-			decollage_possible = true;
-		}
+		verifier_decollage();
 	}
 }
 
@@ -1311,7 +1304,7 @@ static bool salle_des_machines_utiliser(const std::string& objet)
 {
 	if (objet == "pied-de-biche")
 	{
-		if (acces_cuisines2)
+		if (acces_cuisines)
 		{
 			std::cout << "Vous utilisez le pied-de-biche sur le couvercle.\n";
 			std::cout << "Vous réussissez à débloquer le couvercle, mais le pied-de-biche se casse et est désormais inutilisable.\n";

@@ -6,31 +6,6 @@ int num_salle = 0;
 std::vector<std::string> inventaire = { "chocolat" }; // Au début du jeu, le héros a un chocolat dans son inventaire
 std::vector<std::string> objets_pris = {};
 
-int num_etage_spacerunner = 4;
-
-bool acces_trone = false;
-bool acces_cuisines = false;
-bool acces_salle3 = false;
-bool acces_salle4 = false;
-bool acces_cuisines2 = false;
-bool acces_salle19 = false;
-bool acces_moteur = false;
-bool acces_femmes = false;
-
-bool princesse = false;
-bool porte1_ouverte = false;
-bool porte2_ouverte = false;
-
-bool salle_d_eau = false;
-bool chat_parti = false;
-bool coffre_ouvert = false;
-bool couvercle_debloque = false;
-bool tube_change = false;
-bool compartiment_nettoye = false;
-bool moteur_repare = false;
-bool remonte_passerelle = false;
-bool decollage_possible = false;
-
 bool jeu_fini = false;
 
 bool possede(const std::string& objet)

@@ -2,12 +2,23 @@
 #include "commandes.h"
 #include "global.h"
 #include "niveau1.h"
+#include "niveau2.h"
 
 // Niveau 1 : le palais du Roi Tresin.
 // Chaque salle regroupe sa description, ses sorties, et ce qu'on peut y prendre, y dire et y utiliser.
 
 namespace niveau1
 {
+
+// ============================================================
+// L'état du niveau 1
+// ============================================================
+
+static bool acces_salle_du_trone = false;   // Le garde de la salle de bal laisse-t-il passer le joueur ?
+static bool acces_cuisines = false;         // La porte sud de la salle de bal a-t-elle été déverrouillée ?
+static bool gant_demande = false;           // Roryn a-t-elle demandé au joueur d'aller chercher son gant ?
+static bool salle_de_bain_fouillee = false; // Le joueur a-t-il cherché Roryn dans sa salle de bain ?
+static bool chambre_fouillee = false;       // Le joueur a-t-il cherché Roryn dans sa chambre ?
 
 // ============================================================
 // Les jardins du palais (point de départ)
@@ -58,7 +69,7 @@ static void salle_de_bal_decrire()
 	std::cout << "Vous êtes dans la salle de bal.\n";
 	std::cout << "Les convives épuisés par le bruit dans les jardins se sont refugiés dans cette pièce pour danser tranquillement.\n";
 	std::cout << "Des portes se trouvent dans toutes les directions et communiquent avec le reste du palais.\n";
-	if (acces_trone) std::cout << "Le garde s'est écarté de la porte ouest pour vous laisser passer.\n";
+	if (acces_salle_du_trone) std::cout << "Le garde s'est écarté de la porte ouest pour vous laisser passer.\n";
 	else std::cout << "Un soldat garde stoïquement la porte ouest.\n";
 }
 
@@ -83,7 +94,7 @@ static void salle_de_bal_aller(const std::string& direction)
 		std::cout << "Vous sortez dans les jardins...\n\n";
 		changer_salle(JARDINS);
 	}
-	else if (acces_trone)
+	else if (acces_salle_du_trone)
 	{
 		std::cout << "Vous pénétrez dans la salle du trône...\n\n";
 		changer_salle(SALLE_DU_TRONE);
@@ -92,7 +103,7 @@ static void salle_de_bal_aller(const std::string& direction)
 	{
 		std::cout << "Le garde vous arrête brusquement. Son visage inexpressif et son ton de voix trahissent sa nature d'androïde :\n";
 		std::cout << "- Personne n'entre dans la salle du trône sans l'autorisation de sa Majesté ou de son Altesse royale sa fille.\n";
-		if (princesse)
+		if (gant_demande)
 		{
 			std::cout << "- C'est la princesse qui m'envoie. Elle a oublié son gant.\n";
 			std::cout << "- Qui êtes-vous ?\n";
@@ -124,7 +135,7 @@ static bool salle_de_bal_utiliser(const std::string& objet)
 		std::cout << "- Oui, c'est exact. Puis-je accéder à la salle du trône ?\n";
 		std::cout << "- Laissez-moi le temps d'enregistrer votre identité dans mon disque dur cérébral... Cette opération risque de prendre du temps...\nVoilà, c'est fait.\n";
 		std::cout << "Avez-vous l'autorisation de sa Majesté ou de son Altesse royale pour pénétrer dans la salle du trône ? \n";
-		if (!princesse)
+		if (!gant_demande)
 		{
 			std::cout << "- Non, je ne l'ai pas...\n";
 			std::cout << "- Je ne peux pas vous laisser passer.\n";
@@ -135,7 +146,7 @@ static bool salle_de_bal_utiliser(const std::string& objet)
 			std::cout << "- Très bien, Commandant Lance Meredith des Uniformes rouges. Vous pouvez circuler.\n";
 			std::cout << "Vous pouvez désormais entrer dans la salle du trône !\n";
 			retirer(objet);
-			acces_trone = true;
+			acces_salle_du_trone = true;
 		}
 	}
 	else return false;
@@ -309,9 +320,9 @@ static void appartements_decrire()
 	else
 	{
 		std::cout << "Roryn et son garde du corps ne sont pas là. Vous vous dites qu'ils ne doivent pas être loin.\n";
-		if (porte1_ouverte && porte2_ouverte) std::cout << "Ils sont peut-être sortis prendre l'air.\n";
-		else if (porte1_ouverte) std::cout << "Ils sont peut-être dans la chambre à coucher.\n";
-		else if (porte2_ouverte) std::cout << "Ils sont peut-être dans la salle de bains.\n";
+		if (salle_de_bain_fouillee && chambre_fouillee) std::cout << "Ils sont peut-être sortis prendre l'air.\n";
+		else if (salle_de_bain_fouillee) std::cout << "Ils sont peut-être dans la chambre à coucher.\n";
+		else if (chambre_fouillee) std::cout << "Ils sont peut-être dans la salle de bains.\n";
 	}
 }
 
@@ -338,7 +349,7 @@ static void fin_du_niveau1()
 	std::cout << "- Roryn a été enlevée ! Nous devons la délivrer avant que tout le monde ne soit au courant !\n";
 
 	niveau = 2;
-	num_salle = 0; // la passerelle du Spacerunner
+	num_salle = niveau2::PASSERELLE;
 	afficher_intro_niveau2();
 	afficher_description_salle();
 }
@@ -348,7 +359,7 @@ static void appartements_aller(const std::string& direction)
 	if (direction == "nord") std::cout << "Il n'y a pas de porte dans cette direction, mais des fenêtres qui donnent sur les jardins. La vue est imprenable...\n";
 	else if (direction == "sud")
 	{
-		if (possede("gant") && porte1_ouverte && porte2_ouverte) fin_du_niveau1();
+		if (possede("gant") && salle_de_bain_fouillee && chambre_fouillee) fin_du_niveau1();
 		else
 		{
 			std::cout << "Vous pénétrez dans la galerie des irisations...\n\n";
@@ -360,12 +371,12 @@ static void appartements_aller(const std::string& direction)
 		// La chambre de Roryn
 		if (possede("gant"))
 		{
-			if (porte2_ouverte) std::cout << "Vous avez déjà cherché dans la chambre !\n";
+			if (chambre_fouillee) std::cout << "Vous avez déjà cherché dans la chambre !\n";
 			else
 			{
 				std::cout << "La Princesse et son garde du corps ne sont pas dans la chambre.\n";
-				porte2_ouverte = true;
-				if (porte1_ouverte) std::cout << "Ils sont peut-être sortis prendre l'air.\n";
+				chambre_fouillee = true;
+				if (salle_de_bain_fouillee) std::cout << "Ils sont peut-être sortis prendre l'air.\n";
 			}
 		}
 		else std::cout << "Il est très impoli d'entrer dans la chambre de la Princesse sans son accord !\n";
@@ -375,12 +386,12 @@ static void appartements_aller(const std::string& direction)
 		// La salle de bain de Roryn
 		if (possede("gant"))
 		{
-			if (porte1_ouverte) std::cout << "Vous avez déjà cherché dans la salle de bain !\n";
+			if (salle_de_bain_fouillee) std::cout << "Vous avez déjà cherché dans la salle de bain !\n";
 			else
 			{
 				std::cout << "La Princesse et son garde du corps ne sont pas dans la salle de bain.\n";
-				porte1_ouverte = true;
-				if (porte2_ouverte) std::cout << "Ils sont peut-être sortis prendre l'air.\n";
+				salle_de_bain_fouillee = true;
+				if (chambre_fouillee) std::cout << "Ils sont peut-être sortis prendre l'air.\n";
 			}
 		}
 		else std::cout << "Vous n'avez pas besoin d'utiliser la salle de bain pour le moment.\n";
@@ -389,7 +400,7 @@ static void appartements_aller(const std::string& direction)
 
 static void appartements_parler()
 {
-	if (!princesse)
+	if (!gant_demande)
 	{
 		std::cout << "Roryn se lève et vous embrasse tendrement :\n";
 		std::cout << "- Lance ! Je suis si heureuse de te voir ! Comment vas-tu ?\n";
@@ -405,7 +416,7 @@ static void appartements_parler()
 		std::cout << "- J'y vais, ma chère.\n";
 		std::cout << "- Reviens vite, Lance !\n";
 		std::cout << "Elle vous embrasse une dernière fois avant de se rassoir.\n";
-		princesse = true;
+		gant_demande = true;
 	}
 	else if (possede("gant")) parler_default(); // Roryn a disparu
 	else
